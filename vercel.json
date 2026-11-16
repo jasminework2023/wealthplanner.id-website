@@ -1,6 +1,11 @@
 {
   "redirects": [
     {
+      "source": "/dashboard/welcome",
+      "destination": "https://app.wealthplanner.id/dashboard/welcome",
+      "permanent": true
+    },
+    {
       "source": "/dashboard/api/:path*",
       "destination": "https://app.wealthplanner.id/api/:path*",
       "permanent": true
