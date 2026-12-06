@@ -210,7 +210,7 @@ footer b{display:block;color:var(--brown);font-size:15px}
 
     <div class="box">
       <h2 style="font-size:19px">Mau tahu apakah solusi ini sesuai dengan kebutuhanmu?</h2>
-      <a id="wa" class="btn" target="_blank" rel="noopener">Dapatkan Blueprint Proteksi</a>
+      <a id="wa" class="btn" target="_blank" rel="noopener">Dapatkan Blueprint Produk Ini</a>
     </div>
 
     <div class="box">
@@ -477,7 +477,7 @@ function renderSummary(){
     '• '+paymentLabel+' per bulan: '+rp(data.monthly)+'\n'+
     '• Masa bayar: '+data.option.ppt+' tahun\n'+
     (data.term?'• Masa pertanggungan: '+data.term+' tahun\n':'')+
-    '• Total '+(state.preference==='syariah'?'kontribusi':'premi')+': '+total+'\n\nAku ingin konsultasi untuk membahas hasil ini.';
+    '• Total '+(state.preference==='syariah'?'kontribusi':'premi')+': '+total+'\n\nAku ingin mendapatkan blueprint produk berdasarkan simulasi ini.';
   $('wa').href='https://wa.me/'+CONFIG.waNumber+'?text='+encodeURIComponent(msg);
 }
 function renderOptions(){
