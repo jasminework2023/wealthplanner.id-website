@@ -14,7 +14,7 @@ if (/[?&]screen=/.test(location.search)) location.replace('/lama.html' + locatio
 <meta property="og:locale" content="id_ID">
 <meta property="og:url" content="https://www.wealthplanner.id/">
 <meta property="og:title" content="wealthplanner.id | Aplikasi Budgeting &amp; Perencanaan Keuangan Terlengkap">
-<meta property="og:description" content="Catat keuangan nggak bikin kamu kaya. Tapi punya perencanaan keuangan bisa membantumu mencapai lebih banyak hal.">
+<meta property="og:description" content="Semua bisa: hitung impian, budgeting keuangan, catat uang pakai AI, konsultasi AI, sampai konsultasi manusia.">
 <meta property="og:image" content="https://www.wealthplanner.id/assets/og-home.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#ffffff">
@@ -67,7 +67,12 @@ nav .btn{min-height:42px;padding:4px 20px;margin-left:8px}
 /* Hero */
 .hero{padding-top:clamp(100px,8vw,116px);padding-bottom:0;text-align:center;overflow:hidden;background:linear-gradient(transparent 78%,var(--page)),radial-gradient(58% 46% at 50% 66%,#7FE9BF 0,#C4F4DF 44%,transparent 100%),linear-gradient(#F1FBF6,var(--page))}
 h1{font-size:clamp(35px,4.3vw,58px);line-height:1.06}h1 span{display:block}
-.hero .lead{margin:16px auto 0;font-size:clamp(17px,1.4vw,19px);text-wrap:balance}
+.can{display:flex;justify-content:center;align-items:center;gap:12px;margin-top:20px;font-size:clamp(20px,2vw,27px);font-weight:500;letter-spacing:-.015em;line-height:1.2;perspective:700px}
+.can ul{display:grid;list-style:none;margin:0;padding:0}
+.can li{grid-area:1/1;display:grid;place-items:center;padding:9px 20px 10px;border-radius:15px;background:#9CF0CB;color:#000;box-shadow:0 12px 26px -14px #0b7a5299;backface-visibility:hidden;animation:flip 11s infinite both}
+.can li:nth-child(2){animation-delay:2.2s}.can li:nth-child(3){animation-delay:4.4s}.can li:nth-child(4){animation-delay:6.6s}.can li:nth-child(5){animation-delay:8.8s}
+.can:hover li{animation-play-state:paused}
+@keyframes flip{0%{opacity:0;transform:rotateX(-90deg)}3%,17%{opacity:1;transform:none}20%,100%{opacity:0;transform:rotateX(90deg)}}
 .hero .row{justify-content:center;margin-top:22px;position:relative;z-index:2}
 .stage{position:relative;max-width:1080px;margin:clamp(30px,3.4vw,48px) auto 0;perspective:1700px}
 .wm{position:absolute;left:50%;top:-.4em;transform:translateX(-50%);font-weight:700;font-size:min(15.2vw,250px);line-height:1;letter-spacing:-.05em;color:#ffffffa6;pointer-events:none;user-select:none}
@@ -128,21 +133,29 @@ button.tl:hover{background:var(--tint)}
 .sl{display:block;margin-top:14px}.sl span{display:flex;justify-content:space-between;gap:12px}.sl b{flex:none;font-weight:500;font-size:16px}
 input[type=range]{width:100%;height:32px;margin:0;accent-color:var(--mid);cursor:pointer;display:block}
 
-/* Empat langkah */
-#jalur{padding-bottom:clamp(40px,4vw,56px)}
-#steps{list-style:none;margin:32px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));text-align:center;position:relative}
-#steps:before,#steps:after{content:"";position:absolute;top:22px;left:0;right:0;height:2px;background:var(--line)}
-#steps:after{background:linear-gradient(90deg,#CDEFDE,var(--mid));right:auto;width:calc(var(--s,4)*25% - 12.5%);transition:width .9s cubic-bezier(.4,0,.2,1)}
-#steps[data-s="4"]:after{width:100%}
-#steps li{padding:0 14px;position:relative;z-index:1}
-#steps button{display:block;width:100%;text-align:center;font-weight:500;font-size:18px;color:var(--mut);transition:color .4s}
+/* Hitung impian */
+#impian{padding-bottom:clamp(40px,4vw,56px)}
+#impian h2{text-align:center;max-width:22em;margin:auto;font-size:clamp(27px,3.2vw,42px);line-height:1.18}
+#impian u{text-decoration-color:var(--mint);text-decoration-thickness:.09em;text-underline-offset:.16em}
+.dream{display:grid;grid-template-columns:minmax(0,1fr) 440px;gap:28px 48px;align-items:center;margin-top:44px}
+.dream h3{font-size:clamp(21px,2vw,26px);font-weight:500;letter-spacing:-.02em;line-height:1.25}
+.cards{list-style:none;margin:22px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.cards a{display:flex;align-items:center;gap:12px;min-height:66px;height:100%;padding:9px 16px 9px 10px;border-radius:18px;background:#fff;box-shadow:0 0 0 1px var(--line),var(--sh);text-decoration:none;font-weight:500;line-height:1.25;transition:.2s}
+.cards a:hover{box-shadow:0 0 0 1.5px var(--mid),var(--sh)}.cards a>span:nth-child(2){flex:1}.cards a>svg{width:15px;height:15px;color:var(--mid);flex:none}
 .ico{display:grid;place-items:center;width:46px;height:46px;border-radius:50%;flex:none;background:#fff;color:var(--mid);box-shadow:0 0 0 1px var(--line),0 6px 16px -8px #06281940}.ico svg{width:20px;height:20px}
-#steps .ico{margin:0 auto 12px;transition:.5s}
-#steps .on .ico{color:#fff;background:var(--gr);box-shadow:0 0 0 5px #fff,0 10px 22px -6px #0b7a5299}
-#steps .on button{color:var(--ink)}
-#steps .now .ico{transform:scale(1.12)}
-#steps p{color:var(--mut);font-size:15px;line-height:1.45;margin:4px auto 0;max-width:27ch}
-#steps a,.more a{color:var(--mid);font-weight:500;text-underline-offset:3px}
+.cards .ico{background:var(--gr);color:#fff;box-shadow:none;border-radius:14px}
+.orbit{position:relative;padding:8px 0;display:grid;justify-items:center;isolation:isolate}
+.orbit:before{content:"";position:absolute;z-index:-1;inset:6% 0;border-radius:50%;background:radial-gradient(closest-side,#8FEBC6,#D3F7E7 58%,transparent)}
+.hp{width:250px;height:512px;border-radius:42px;padding:8px;background:#07100c;box-shadow:0 0 0 1px #33443c inset,0 34px 60px -30px #042117b3}
+.hp>div{height:100%;border-radius:34px;background:#EEF3F0;padding:22px 12px 12px;display:flex;flex-direction:column;gap:9px;font-size:14px;line-height:1.35}
+.hp .c{padding:13px 14px}.hp .c.gr{flex:1}.hp .n{font-size:28px}.hp small{font-size:13px;color:var(--mut)}.hp .t1{font-size:20px;letter-spacing:-.02em;padding:0 4px}.hp .sl{margin:0}.hp .sl+.sl{margin-top:6px}.hp .sl span{display:block}.hp .sl b{display:block}
+.hp .act{display:grid;place-items:center;text-decoration:none;margin-top:auto}
+.dr{position:absolute;display:grid;justify-items:center;gap:5px;font-size:14px;font-weight:500;line-height:1.1;animation:fl 5s ease-in-out infinite alternate}
+.dr span{display:grid;place-items:center;width:62px;height:62px;border-radius:21px;background:#fff;color:var(--mid);box-shadow:0 12px 26px -12px #06281973;transition:.25s}.dr svg{width:29px;height:29px}
+.dr:hover span{color:#fff;background:var(--mid)}.dr[aria-pressed=true] span{color:#fff;background:var(--gr);transform:scale(1.1)}
+.dr:nth-of-type(1){left:4px;top:11%}.dr:nth-of-type(2){right:2px;top:8%;animation-delay:-2s}.dr:nth-of-type(3){left:0;top:42%;animation-delay:-3s}.dr:nth-of-type(4){right:0;top:40%;animation-delay:-1s}.dr:nth-of-type(5){left:6px;top:73%;animation-delay:-4s}.dr:nth-of-type(6){right:4px;top:72%;animation-delay:-2.6s}
+@keyframes fl{from{translate:0 -4px}to{translate:0 5px}}
+.more a{color:var(--mid);font-weight:500;text-underline-offset:3px}
 
 /* Fitur */
 #fitur{background:radial-gradient(46% 38% at 50% 38%,#B5F1D6 0,transparent 100%)}
@@ -217,6 +230,7 @@ footer p{flex-basis:100%;font-size:14px;margin-top:10px}
 footer .wm{position:static;transform:none;text-align:center;font-size:min(15.2vw,280px);height:.86em;margin:14px calc(-1*var(--gut)) 0;color:#ffffffb3}
 
 @media(max-width:940px){
+.dream{grid-template-columns:minmax(0,1fr);justify-items:center;margin-top:32px}.dream>div:first-child{width:100%}.orbit{width:100%;max-width:440px}
 .hub{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.mid{grid-column:1/-1;grid-row:1}.hub .ln{display:none}
 .mid{flex-direction:row;justify-content:center;gap:76px;padding:10px 0 10px 50px}.orb{margin:50px 0;flex:none}.gc{max-width:400px}
 .tri{grid-template-columns:repeat(2,minmax(0,1fr))}.tri>:first-child{grid-column:1/-1}
@@ -238,12 +252,7 @@ nav{width:auto;padding-left:11px}nav .logo{margin-right:auto}#mb{display:block}n
 .dock [aria-current=page]{width:auto;padding:0 12px 0 10px;gap:5px}.dock [aria-current=page] b{position:static;width:auto;height:auto;clip-path:none}
 .toast{bottom:80px}.ttl{padding:0 4px}.n.x{font-size:38px}
 .scr .k4,.scr .k8{grid-column:span 12}.s6 .go{display:none}.s6 .n{font-size:23px}
-/* Langkah jadi daftar tegak yang ringkas */
-#steps{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;text-align:left;margin-top:24px}
-#steps:before,#steps:after{left:22px;right:auto;top:10px;bottom:40px;width:2px!important;height:auto}
-#steps:after{background:var(--mid);bottom:auto;height:calc((var(--s,4) - 1)*30%);transition:height .9s}
-#steps li{padding:0 0 0 62px;min-height:48px}#steps button{text-align:left}#steps .ico{position:absolute;left:0;top:0;width:44px;height:44px;margin:0}
-#steps p{margin:2px 0 0;max-width:none}
+
 .last .btn,.hero .row .btn{width:100%;max-width:340px}
 .hero .row .btn:not(.line){justify-content:space-between}.last .btn:not(.line){justify-content:space-between}
 }
@@ -252,17 +261,18 @@ nav{width:auto;padding-left:11px}nav .logo{margin-right:auto}#mb{display:block}n
 .scr .k3.s6{grid-column:span 12}.seg button{padding:5px 8px}nav .btn{padding:4px 12px}
 }
 @media(max-width:600px){
+.can{gap:9px}.can li{padding:8px 13px 9px}.cards{gap:8px}.cards a{flex-direction:column;align-items:flex-start;gap:8px;padding:12px;position:relative}.cards a>svg{position:absolute;right:13px;top:16px}.dr span{width:50px;height:50px;border-radius:17px}.dr svg{width:24px;height:24px}.dr{font-size:13px}.hp{width:clamp(200px,60vw,240px)}
 .hub,.tri{grid-template-columns:minmax(0,1fr)}.mid{flex-direction:column;padding:0;gap:62px}.orb{margin:52px 0 0;width:96px;height:96px}.gc{max-width:none}
 .main ul{columns:1}
 }
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important;animation:none!important}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important;animation:none!important}.can{flex-wrap:wrap}.can ul{display:flex;flex-wrap:wrap;justify-content:center;gap:6px}}
 </style>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[{"@type":"WebSite","name":"wealthplanner.id","url":"https://www.wealthplanner.id/","inLanguage":"id"},{"@type":"SoftwareApplication","name":"Personal Wealth Planner","description":"Aplikasi perencanaan keuangan untuk mencatat transaksi, mengatur anggaran, memantau kekayaan bersih, dan menghitung target.","applicationCategory":"FinanceApplication","operatingSystem":"Web","url":"https://www.wealthplanner.id/","inLanguage":"id","offers":{"@type":"Offer","price":"149000","priceCurrency":"IDR","url":"https://www.wealthplanner.id/checkout.html?product=bundle"}}]}
 </script>
 </head>
 <body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-beranda" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/></symbol><symbol id="i-wallet" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7a2 2 0 0 1 2-2h11v4M4 7v10a2 2 0 0 0 2 2h14V9H6a2 2 0 0 1-2-2z"/><path d="M16 14h.01"/></symbol><symbol id="i-trx" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4 3.5 7.5 7 11M3.5 7.5H20M17 13l3.5 3.5L17 20M20.5 16.5H4"/></symbol><symbol id="i-pie" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 14A9 9 0 1 1 10 3.5V12z"/><path d="M14 3.5A9 9 0 0 1 20.5 10H14z"/></symbol><symbol id="i-flag" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V4h13l-2.5 4L18 12H5"/></symbol><symbol id="i-calc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="3"/><path d="M9 7h6M9 12h.01M12 12h.01M15 12h.01M9 16h.01M12 16h.01M15 16h.01"/></symbol><symbol id="i-bars" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4v16h16M9 16v-4M13 16V8M17 16v-6"/></symbol><symbol id="i-cal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="16" rx="3"/><path d="M4 10h16M8 3v4M16 3v4"/></symbol><symbol id="i-ai" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 0 1-8 8H4l2-3a8 8 0 1 1 14-5z"/><path d="M9 11h6M9 14h3"/></symbol><symbol id="i-sheet" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="2.5"/><path d="M5 9h14M5 15h14M12 9v12"/></symbol><symbol id="i-key" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3M12 14.5v2"/></symbol><symbol id="i-card" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3 10h18M7 15h4"/></symbol><symbol id="i-rumah" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="15.5" r="4.5"/><path d="M11.5 12.5 20 4M16.5 7.5l3 3M14 10l2 2"/></symbol><symbol id="i-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></symbol><symbol id="i-eye" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/></symbol><symbol id="i-up" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 17l6-6 4 4 6-8M15 7h5v5"/></symbol><symbol id="i-school" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 9.5 12 5l9.5 4.5L12 14z"/><path d="M6.5 12v4.5c3 2.5 8 2.5 11 0V12"/></symbol><symbol id="i-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3.5 2"/></symbol><symbol id="i-pulse" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l3-7 4 14 3-7h4"/></symbol><symbol id="i-scale" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v16M7 20h10M5 7h14M5 7l-2.5 6h5zM19 7l-2.5 6h5z"/></symbol><symbol id="i-heart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20S4 15 4 9.5A4.5 4.5 0 0 1 12 7a4.5 4.5 0 0 1 8 2.5C20 15 12 20 12 20z"/></symbol><symbol id="i-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5 5 6v6c0 4.5 3 7.5 7 8.5 4-1 7-4 7-8.5V6z"/></symbol><symbol id="i-star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4a8 8 0 1 0 8 8 6 6 0 0 1-8-8z"/></symbol></svg>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-beranda" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/></symbol><symbol id="i-wallet" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7a2 2 0 0 1 2-2h11v4M4 7v10a2 2 0 0 0 2 2h14V9H6a2 2 0 0 1-2-2z"/><path d="M16 14h.01"/></symbol><symbol id="i-trx" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4 3.5 7.5 7 11M3.5 7.5H20M17 13l3.5 3.5L17 20M20.5 16.5H4"/></symbol><symbol id="i-pie" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 14A9 9 0 1 1 10 3.5V12z"/><path d="M14 3.5A9 9 0 0 1 20.5 10H14z"/></symbol><symbol id="i-flag" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V4h13l-2.5 4L18 12H5"/></symbol><symbol id="i-calc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="3"/><path d="M9 7h6M9 12h.01M12 12h.01M15 12h.01M9 16h.01M12 16h.01M15 16h.01"/></symbol><symbol id="i-bars" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4v16h16M9 16v-4M13 16V8M17 16v-6"/></symbol><symbol id="i-cal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="16" rx="3"/><path d="M4 10h16M8 3v4M16 3v4"/></symbol><symbol id="i-ai" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 0 1-8 8H4l2-3a8 8 0 1 1 14-5z"/><path d="M9 11h6M9 14h3"/></symbol><symbol id="i-sheet" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="2.5"/><path d="M5 9h14M5 15h14M12 9v12"/></symbol><symbol id="i-key" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3M12 14.5v2"/></symbol><symbol id="i-card" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3 10h18M7 15h4"/></symbol><symbol id="i-rumah" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="15.5" r="4.5"/><path d="M11.5 12.5 20 4M16.5 7.5l3 3M14 10l2 2"/></symbol><symbol id="i-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></symbol><symbol id="i-eye" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/></symbol><symbol id="i-up" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 17l6-6 4 4 6-8M15 7h5v5"/></symbol><symbol id="i-school" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 9.5 12 5l9.5 4.5L12 14z"/><path d="M6.5 12v4.5c3 2.5 8 2.5 11 0V12"/></symbol><symbol id="i-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3.5 2"/></symbol><symbol id="i-pulse" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l3-7 4 14 3-7h4"/></symbol><symbol id="i-scale" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v16M7 20h10M5 7h14M5 7l-2.5 6h5zM19 7l-2.5 6h5z"/></symbol><symbol id="i-heart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20S4 15 4 9.5A4.5 4.5 0 0 1 12 7a4.5 4.5 0 0 1 8 2.5C20 15 12 20 12 20z"/></symbol><symbol id="i-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5 5 6v6c0 4.5 3 7.5 7 8.5 4-1 7-4 7-8.5V6z"/></symbol><symbol id="i-star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4a8 8 0 1 0 8 8 6 6 0 0 1-8-8z"/></symbol><symbol id="i-rumah2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11l8-7 8 7v8a1 1 0 0 1-1 1h-4.5v-6h-5v6H5a1 1 0 0 1-1-1z"/></symbol><symbol id="i-cincin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="15.5" r="5.5"/><path d="M9.2 3h5.6L17 5.8l-5 4.2-5-4.2zM7 5.8h10"/></symbol><symbol id="i-mobil" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 12.5 5.6 7.4A2 2 0 0 1 7.5 6h9a2 2 0 0 1 1.9 1.4l2.1 5.1V17a1 1 0 0 1-1 1h-15a1 1 0 0 1-1-1zM3.5 12.5h17M6 18v2M18 18v2M7 15.2h.01M17 15.2h.01"/></symbol><symbol id="i-kabah" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5 20 7v10l-8 3.5L4 17V7zM4 7l8 3.5L20 7M12 10.5v10M4 10.3l8 3.5 8-3.5"/></symbol><symbol id="i-waris" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8zM14 3v5h5M8.5 12h7M8.5 15.5h3"/><circle cx="15" cy="16.7" r="1.7"/></symbol></svg>
 <a class="skip" href="#isi">Langsung ke isi</a>
 <header>
 <nav id="nav" aria-label="Utama">
@@ -278,8 +288,8 @@ nav{width:auto;padding-left:11px}nav .logo{margin-right:auto}#mb{display:block}n
 
 <main id="isi">
 <section class="hero">
-  <h1>Catat Keuangan <span>Nggak Bikin Kamu Kaya.</span></h1>
-  <p class="lead">Tapi punya perencanaan keuangan bisa membantumu mencapai lebih banyak hal.</p>
+  <h1>#1 Aplikasi Budgeting <span>&amp; Financial Planning Terlengkap!</span></h1>
+  <div class="can"><p>Semua bisa</p><ul><li>Hitung Impian</li><li>Budgeting Keuangan</li><li>Catat Uang Pake AI</li><li>Konsultasi AI</li><li>Konsultasi Manusia</li></ul></div>
   <div class="row">
     <a class="btn" href="/checkout.html?product=bundle">Daftar Sekarang<i class="ar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></i></a>
     <button class="btn line" type="button" disabled><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg>Demo Video (menyusul)</button>
@@ -301,14 +311,19 @@ nav{width:auto;padding-left:11px}nav .logo{margin-right:auto}#mb{display:block}n
   <p class="eg">Aplikasi contoh, silakan dicoba. Angkanya bukan data asli dan isianmu tidak disimpan.</p>
 </section>
 
-<section id="jalur" aria-labelledby="jt"><div class="w">
-  <h2 id="jt">Dari impian <span>sampai kejadian</span></h2>
-  <ol id="steps" data-s="4">
-    <li class="on"><button type="button"><span class="ico"><svg aria-hidden="true"><use href="#i-calc"/></svg></span>Hitung Impian</button><p>Rumah, sekolah anak, haji, atau pensiun: cari tahu butuh berapa dan kapan. <a href="https://app.wealthplanner.id/calculator">Coba gratis</a></p></li>
-    <li class="on"><button type="button"><span class="ico"><svg aria-hidden="true"><use href="#i-wallet"/></svg></span>Kelola Keuangan</button><p>Catat transaksi dan atur anggaran, supaya kelihatan berapa yang bisa disisihkan.</p></li>
-    <li class="on"><button type="button"><span class="ico"><svg aria-hidden="true"><use href="#i-up"/></svg></span>Kembangkan Kekayaan</button><p>Pantau aset, utang, dan kekayaan bersihmu dari waktu ke waktu.</p></li>
-    <li class="on"><button type="button"><span class="ico"><svg aria-hidden="true"><use href="#i-flag"/></svg></span>Capai Impian</button><p>Isi targetmu sedikit demi sedikit dan lihat progresnya sampai penuh.</p></li>
-  </ol>
+<section id="impian" aria-labelledby="jt"><div class="w">
+  <h2 id="jt"><span>Di saat aplikasi lain hanya fokus ke catat keuangan,</span> wealthplanner bantu kamu mapping <u>tujuan keuanganmu seumur hidup.</u></h2>
+  <div class="dream">
+    <div><h3>Semua dimulai dari menghitung impianmu.<br>Hitung di sini, gratis!</h3>
+      <ul class="cards"><li><a href="https://app.wealthplanner.id/calculator/rumah"><span class="ico"><svg aria-hidden="true"><use href="#i-rumah2"/></svg></span><span>KPR</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a></li><li><a href="https://app.wealthplanner.id/calculator/edu"><span class="ico"><svg aria-hidden="true"><use href="#i-school"/></svg></span><span>Dana Pendidikan</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a></li><li><a href="https://app.wealthplanner.id/calculator/pension"><span class="ico"><svg aria-hidden="true"><use href="#i-clock"/></svg></span><span>Dana Pensiun</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a></li><li><a href="https://app.wealthplanner.id/calculator/haji"><span class="ico"><svg aria-hidden="true"><use href="#i-kabah"/></svg></span><span>Haji &amp; Umroh</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a></li><li><a href="https://app.wealthplanner.id/calculator/invest"><span class="ico"><svg aria-hidden="true"><use href="#i-up"/></svg></span><span>Investasi</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a></li><li><a href="https://app.wealthplanner.id/calculator/debt-payoff"><span class="ico"><svg aria-hidden="true"><use href="#i-card"/></svg></span><span>Pelunasan Utang</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a></li><li><a href="https://app.wealthplanner.id/calculator/insurance"><span class="ico"><svg aria-hidden="true"><use href="#i-shield"/></svg></span><span>Kebutuhan Asuransi</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a></li><li><a href="https://app.wealthplanner.id/calculator/warisan"><span class="ico"><svg aria-hidden="true"><use href="#i-waris"/></svg></span><span>Perencanaan Warisan</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a></li><li><a href="https://app.wealthplanner.id/calculator/zakat"><span class="ico"><svg aria-hidden="true"><use href="#i-heart"/></svg></span><span>Zakat dan Wakaf</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a></li><li><a href="https://app.wealthplanner.id/calculator/checkup"><span class="ico"><svg aria-hidden="true"><use href="#i-pulse"/></svg></span><span>Financial Check-Up</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a></li></ul></div>
+    <div class="orbit" id="orbit" role="group" aria-label="Contoh kalkulator di HP">
+      <button type="button" class="dr" aria-pressed="true"><span><svg aria-hidden="true"><use href="#i-rumah2"/></svg></span>Rumah</button><button type="button" class="dr" aria-pressed="false"><span><svg aria-hidden="true"><use href="#i-cincin"/></svg></span>Menikah</button><button type="button" class="dr" aria-pressed="false"><span><svg aria-hidden="true"><use href="#i-mobil"/></svg></span>Mobil</button><button type="button" class="dr" aria-pressed="false"><span><svg aria-hidden="true"><use href="#i-school"/></svg></span>Kuliah</button><button type="button" class="dr" aria-pressed="false"><span><svg aria-hidden="true"><use href="#i-kabah"/></svg></span>Umroh</button><button type="button" class="dr" aria-pressed="false"><span><svg aria-hidden="true"><use href="#i-waris"/></svg></span>Warisan</button>
+      <div class="hp"><div><p class="t1" id="g0">DP rumah</p>
+        <div class="c"><label class="sl"><span>Dana yang dibutuhkan <b id="g1">Rp120.000.000</b></span><input id="r1" type="range" min="10" max="1000" step="10" value="120"></label><label class="sl"><span>Tercapai dalam <b id="g2">5 tahun</b></span><input id="r2" type="range" min="1" max="25" value="5"></label></div>
+        <div class="c gr"><h3 style="font-size:15px">Sisihkan per bulan</h3><p class="n" id="g3" aria-live="polite">Rp2.000.000</p><small>Contoh sederhana, belum termasuk hasil investasi atau kenaikan harga.</small><a class="act" id="g4" href="https://app.wealthplanner.id/calculator/rumah">Hitung lengkapnya</a></div>
+      </div></div>
+    </div>
+  </div>
 </div></section>
 
 <section id="fitur"><div class="w">
@@ -583,21 +598,25 @@ nav{width:auto;padding-left:11px}nav .logo{margin-right:auto}#mb{display:block}n
     tilt();
   }
 
-  // Empat langkah: menyala satu per satu saat terlihat. Bisa juga diklik.
-  const list = $('#steps'), steps = [...list.children];
-  let timer = 0;
-  const step = (i) => {
-    list.dataset.s = i + 1;
-    list.style.setProperty('--s', i + 1);
-    steps.forEach((li, n) => { li.classList.toggle('on', n <= i); li.classList.toggle('now', n === i); li.firstElementChild.setAttribute('aria-pressed', n === i); });
+  // Kalkulator contoh di HP: pilih impian, geser angkanya.
+  const DREAMS = [['DP rumah', 120, 5, 'rumah'], ['Menikah', 100, 2, 'invest'], ['Mobil', 150, 4, 'invest'], ['Kuliah anak', 200, 10, 'edu'], ['Umroh', 40, 2, 'haji'], ['Warisan keluarga', 500, 20, 'warisan']];
+  const r1 = $('#r1'), r2 = $('#r2'), picks = [...document.querySelectorAll('.dr')];
+  const count = () => {
+    $('#g1').textContent = rp(r1.value * 1e6);
+    $('#g2').textContent = r2.value + ' tahun';
+    $('#g3').textContent = rp(Math.ceil(r1.value * 1e6 / (r2.value * 12) / 1000) * 1000);
   };
-  const play = (i) => { step(i); if (i < 3) timer = setTimeout(play, 1300, i + 1); };
-  let seen = null;
-  steps.forEach((li, i) => li.firstElementChild.addEventListener('click', () => { if (seen) seen.disconnect(); clearTimeout(timer); step(i); }));
-  if (!calm) {
-    seen = new IntersectionObserver((entries) => { if (entries.some((e) => e.isIntersecting)) { seen.disconnect(); play(0); } }, { threshold: .5 });
-    seen.observe(list);
-  }
+  picks.forEach((b, i) => b.addEventListener('click', () => {
+    const [name, need, years, id] = DREAMS[i];
+    picks.forEach((x) => x.setAttribute('aria-pressed', x === b));
+    $('#g0').textContent = name;
+    $('#g4').href = 'https://app.wealthplanner.id/calculator/' + id;
+    r1.value = need;
+    r2.value = years;
+    count();
+  }));
+  r1.addEventListener('input', count);
+  r2.addEventListener('input', count);
 }
 </script>
 </body>
