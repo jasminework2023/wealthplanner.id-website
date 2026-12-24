@@ -116,6 +116,14 @@
       "destination": "/konsultasi-asuransi.html"
     },
     {
+      "source": "/kalkulator",
+      "destination": "/kalkulator/index.html"
+    },
+    {
+      "source": "/kalkulator/:id",
+      "destination": "/kalkulator/index.html"
+    },
+    {
       "source": "/((?!api/).*)",
       "destination": "/index.html"
     }
