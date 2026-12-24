@@ -1,54 +1,418 @@
 <!doctype html>
 <html lang="id">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>wealthplanner.id — Rencanakan kekayaan, capai impian</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<script>
+/* Xendit mengembalikan pembeli ke /?screen=success. Layar itu masih ada di halaman lama. */
+if (/[?&]screen=/.test(location.search)) location.replace('/lama.html' + location.search + location.hash);
+</script>
+<title>wealthplanner.id | Aplikasi Perencanaan Keuangan Terlengkap di Indonesia</title>
+<meta name="description" content="Catat uang masuk dan keluar, atur anggaran, pantau aset dan utang, lalu hitung dana rumah, sekolah anak, haji, sampai pensiun dalam satu aplikasi.">
+<link rel="canonical" href="https://www.wealthplanner.id/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="id_ID">
+<meta property="og:url" content="https://www.wealthplanner.id/">
+<meta property="og:title" content="wealthplanner.id | Aplikasi Perencanaan Keuangan">
+<meta property="og:description" content="Nggak cuma nyatat ke mana uangmu pergi, tapi mengarahkan ke apa yang mau kamu capai.">
+<meta property="og:image" content="https://www.wealthplanner.id/assets/og-home.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" type="image/png" href="/assets/brand/logo-mark.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--deep:#04281c;--forest:#07402d;--em:#0a6b48;--leaf:#0b7a50;--glow:#3fe0a4;--mint:#e3f6ec;--ink:#0d2219;--mut:#4d6157;--line:#d5e5dc;--gut:max(4vw,18px);--r:26px}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:100px;-webkit-text-size-adjust:100%}
+body{margin:0;background:#fff;color:var(--ink);font:400 17px/1.6 "Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+h1,h2,h3{margin:0;line-height:1.08;letter-spacing:-.035em;font-weight:800;text-wrap:balance}
+h2{font-size:clamp(32px,4.4vw,56px)}
+h3{font-size:22px;letter-spacing:-.02em;line-height:1.25;font-weight:700}
+p{margin:0;text-wrap:pretty}
+a{color:inherit}
+img{max-width:100%;display:block}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--leaf);outline-offset:3px}
+.dark :focus-visible{outline-color:var(--glow)}
+.w{max-width:1240px;margin-inline:auto}
+section{padding:clamp(72px,9vw,132px) var(--gut)}
+.lead{font-size:clamp(17px,1.5vw,20px);color:var(--mut);max-width:58ch;margin-top:18px}
+.num{letter-spacing:-.03em;font-weight:800}
+.eg{font-size:14px;color:var(--mut)}
+.skip{position:absolute;left:-999px;top:8px;z-index:50;background:#fff;padding:12px 18px;border-radius:12px}.skip:focus{left:12px}
 
-  <!-- Fonts -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link
-    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:opsz,wght@8..144,400;8..144,500;8..144,600;8..144,700;8..144,800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=JetBrains+Mono:wght@400;500;600&display=swap"
-    rel="stylesheet"
-  />
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:12px 28px;border-radius:99px;border:1.5px solid transparent;font-weight:700;text-decoration:none;background:var(--forest);color:#fff;cursor:pointer;transition:background .15s}
+.btn:hover{background:var(--em)}
+.btn.line{background:#ffffffb3;color:var(--ink);border-color:#a8c4b6}
+.btn.line:disabled{cursor:default;color:var(--mut)}
+.btn.lit{background:var(--glow);color:var(--deep)}.btn.lit:hover{background:#7aefc3}
+.btn.ghost{background:#ffffff14;color:#fff;border-color:#ffffff52}.btn.ghost:hover{background:#ffffff2b}
+.btn svg{width:18px;height:18px;flex:none}
+.row{display:flex;flex-wrap:wrap;gap:12px}
 
-  <link rel="stylesheet" href="theme.css" />
+/* Ribbon */
+header{position:sticky;top:0;z-index:20;padding:14px var(--gut) 0;height:0;overflow:visible}
+nav{position:relative;max-width:1240px;margin:auto;display:flex;align-items:center;gap:4px;min-height:64px;padding:8px 8px 8px 18px;border-radius:24px;border:1px solid #cfe3d8;background:#ffffffd1;-webkit-backdrop-filter:blur(18px) saturate(1.5);backdrop-filter:blur(18px) saturate(1.5);box-shadow:0 10px 34px #07402d1a}
+nav a{text-decoration:none}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:19px;letter-spacing:-.035em;margin-right:auto;text-decoration:none}
+.logo i{width:38px;height:32px;border-radius:10px;background:var(--leaf) url(/assets/brand/logo-mark-white-96.png) center/27px auto no-repeat;flex:none}
+nav .lk{padding:11px 16px;font-weight:600;font-size:16px;border-radius:14px}nav .lk:hover{background:var(--mint)}
+nav .btn{min-height:48px;padding:8px 22px;font-size:16px;border-radius:17px;margin-left:6px}
+#mb{display:none;width:48px;height:48px;border:0;border-radius:16px;background:var(--mint);cursor:pointer;margin-left:6px}
+#mb i{display:block;width:18px;height:2px;border-radius:2px;background:var(--forest);margin:4px auto}
 
-  <script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
-  <script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
-  <script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+/* Hero */
+.hero{padding:clamp(128px,11.5vw,168px) var(--gut) 0;text-align:center;position:relative;z-index:1}
+h1{font-size:clamp(38px,5.75vw,84px);line-height:1.03;letter-spacing:-.045em;max-width:15.5em;margin-inline:auto}
+.hero .lead{margin-inline:auto;font-size:clamp(17px,1.55vw,21px);margin-top:24px}
+.hero .row{justify-content:center;margin-top:30px}
+.hero .fine{margin-top:16px;font-size:15px;color:var(--mut)}
+
+/* Jalur empat langkah */
+.trail{position:relative;padding:0;color:#fff;margin-top:clamp(8px,1vw,20px);container-type:inline-size}
+.land{position:absolute;inset:0;overflow:hidden}
+.land svg{display:block;width:100%;height:auto;margin-bottom:-2px}
+.soil{position:absolute;left:0;right:0;top:calc(420/1440*100cqw - 2px);bottom:0;background:radial-gradient(48% 44% at 84% 46%,#0f8a5db3,#0f8a5d00),radial-gradient(50% 60% at 8% 100%,#0d7a53 0,#0d7a5300 70%),linear-gradient(#0a6b48,#05331f)}
+.steps{position:relative;list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.steps li{display:flex;flex-direction:column;padding-inline:clamp(8px,1.1cqw,20px)}
+.steps li:nth-child(1){margin-top:calc(370/1440*100cqw + 30px)}
+.steps li:nth-child(2){margin-top:calc(300/1440*100cqw + 30px)}
+.steps li:nth-child(3){margin-top:calc(230/1440*100cqw + 30px)}
+.steps li:nth-child(4){margin-top:calc(160/1440*100cqw + 30px)}
+.glass{border:1px solid #ffffff3d;border-radius:var(--r);background:linear-gradient(160deg,#ffffff30,#ffffff12);box-shadow:inset 0 1px 0 #ffffff52,0 18px 40px #02180f4d}
+.step{padding:22px;max-width:330px;width:100%;margin-inline:auto;flex:1;display:flex;flex-direction:column;transition:background-color .5s,border-color .5s}
+.step h3{font-size:clamp(20px,1.7vw,25px)}
+.step p{font-size:16px;line-height:1.5;margin:8px 0 18px;color:#e2f5eb}
+.step a{font-weight:700;color:var(--glow);text-underline-offset:4px;white-space:nowrap}
+.mini{margin-top:auto;border-top:1px solid #ffffff33;padding-top:14px;font-size:14px;color:#d3ecdf}
+.mini b{display:block;font-size:22px;color:#fff}
+.mini svg{display:block;width:100%;height:auto;overflow:visible;margin-top:10px}
+.mini .ring{width:112px;margin:4px auto 14px}.ring text{font-weight:800;font-size:25px;fill:#fff;text-anchor:middle}
+.bar{height:10px;border-radius:9px;background:#ffffff2e;margin-top:9px;overflow:hidden}
+.bar i{display:block;height:100%;border-radius:9px;background:var(--glow);transform-origin:0 50%}
+.foot{position:relative;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding:32px var(--gut) 44px;max-width:1440px;margin:auto}
+.foot h2{font-size:clamp(28px,3.2vw,42px)}
+.foot div{display:flex;align-items:center;gap:20px;font-size:14px;color:#cfe9dc}
+.foot button{min-height:44px;border-radius:99px;border:1.5px solid #ffffff52;background:#ffffff14;padding:6px 18px;font-weight:600;font-size:15px;cursor:pointer;color:#fff}
+.foot button:hover{background:#ffffff2b}
+.lit-line{fill:none;stroke:var(--glow);stroke-width:7;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:0}
+.node{fill:#fff;stroke:#07402d;stroke-width:6;transition:fill .4s}
+.on .node,.node.on{fill:var(--glow)}
+.thing{transition:transform .55s cubic-bezier(.2,1.5,.5,1),opacity .35s;transform-box:fill-box;transform-origin:50% 100%}
+/* Saat animasi berjalan, langkah yang belum sampai tampil redup tetapi tetap terbaca. */
+.play .thing:not(.on){transform:scale(.72);opacity:.45}
+.play .steps li:not(.on) .step{background:#ffffff0d;border-color:#ffffff24}
+.play .steps li:not(.on) .bar i{transform:scaleX(0)}
+.play .steps li:not(.on) .grow{stroke-dashoffset:1}
+.bar i{transition:transform 1s cubic-bezier(.2,.8,.3,1)}
+.grow{stroke-dasharray:1;stroke-dashoffset:0;transition:stroke-dashoffset 1.1s}
+.steps li.now .step{border-color:var(--glow)}
+
+/* Fitur */
+.shot{margin:44px 0 0;border-radius:32px;padding:clamp(8px,1.2vw,18px);background:radial-gradient(70% 90% at 85% 0,#0f8a5d,#0f8a5d00),linear-gradient(#0a6b48,#04281c)}
+.shot img{border-radius:20px;width:100%;height:auto}
+.bento{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:20px;margin-top:20px}
+.tile{border-radius:var(--r);padding:clamp(24px,2.5vw,36px);display:flex;flex-direction:column;border:1px solid var(--line);background:#fff}
+.tile>p{color:var(--mut);margin-top:10px;max-width:46ch}
+.tile .art{margin-top:auto;padding-top:26px}
+.big h3{font-size:clamp(25px,2.4vw,33px);letter-spacing:-.03em;line-height:1.15}
+.s7{grid-column:span 7}.s5{grid-column:span 5}.s3{grid-column:span 3}
+.tile.g{border:0;color:#fff;background:radial-gradient(80% 90% at 100% 0,#0f8a5d,#0f8a5d00),linear-gradient(150deg,#0a6b48,#05331f)}
+.tile.g>p{color:#dcf2e7}
+.tile.m{background:var(--mint);border-color:#c6e6d5}
+.say{display:inline-block;background:#fff;color:var(--ink);border-radius:20px 20px 20px 5px;padding:13px 18px;font-weight:600}
+.rec{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-top:12px;padding:15px 20px;border-radius:18px}
+.rec small{display:block;font-size:14px;color:#d3ecdf}.rec b{white-space:nowrap}
+.ln{font-size:15px;margin-top:14px}.ln span{display:flex;justify-content:space-between;gap:10px}.ln .bar{background:#0b7a5024}.ln .bar i{background:var(--leaf)}
+.chips{display:flex;flex-wrap:wrap;gap:9px;list-style:none;margin:0;padding:0}
+.chips li{background:#fff;border:1px solid #c6e6d5;border-radius:99px;padding:8px 16px;font-size:15px;font-weight:600}
+.tile .ic{width:46px;height:46px;border-radius:15px;background:var(--mint);color:var(--leaf);display:grid;place-items:center;margin-bottom:20px}
+.tile .ic svg{width:23px;height:23px}
+.care{margin-top:32px;font-size:16px;color:var(--mut)}.care a,.more a{font-weight:700;color:var(--leaf);text-underline-offset:4px;display:inline-block;padding-block:10px}
+
+/* Package */
+#harga{color:#fff;background:radial-gradient(50% 60% at 90% 0,#0f8a5d,#0f8a5d00),radial-gradient(45% 55% at 0 100%,#0d7a53,#0d7a5300),linear-gradient(#0a6b48,#04281c)}
+#harga .lead{color:#dcf2e7}
+.pk{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:20px;margin-top:44px;align-items:stretch}
+.pk article{border-radius:32px;padding:clamp(24px,3.2vw,44px);display:flex;flex-direction:column}
+.pk .main{background:#fff;color:var(--ink)}
+.pk .tag{align-self:flex-start;border-radius:99px;background:var(--mint);color:var(--forest);font-weight:700;font-size:15px;padding:6px 16px;margin-bottom:18px}
+.pk .glass .tag{background:#ffffff24;color:#fff}
+.pk h3{font-size:clamp(23px,2vw,28px)}
+.price{font-size:clamp(46px,6vw,80px);line-height:1;margin-top:16px}
+.glass .price{font-size:clamp(36px,3.6vw,48px)}
+.per{margin-top:10px;font-size:16px;color:var(--mut)}.glass .per{color:#dcf2e7}
+.pk ul{list-style:none;margin:26px 0 30px;padding:0}
+.main ul{columns:2;column-gap:30px}
+.pk li{padding:8px 0 8px 32px;position:relative;font-size:16px;line-height:1.45;break-inside:avoid}
+.pk li:before{content:"";position:absolute;left:3px;top:13px;width:14px;height:7px;border:solid var(--leaf);border-width:0 0 3px 3px;transform:rotate(-45deg)}
+.glass li:before{border-color:var(--glow)}
+.pk .end1{margin-top:auto}
+.pk .btn{width:100%}
+.note{font-size:15px;color:#cfe9dc;margin-top:24px}
+
+/* Testimoni */
+.voices{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:20px;margin-top:44px}
+.voices figure{margin:0;border-radius:var(--r);padding:clamp(24px,2.8vw,40px);border:1px solid var(--line);display:flex;flex-direction:column;gap:24px}
+.voices figure:first-child{grid-row:span 2;background:var(--mint);border-color:#c6e6d5}
+.voices blockquote{margin:0}
+.voices figure:first-child blockquote{font-size:clamp(23px,2.5vw,34px);line-height:1.35;letter-spacing:-.025em;font-weight:600}
+.voices figcaption{margin-top:auto;color:var(--mut);font-size:16px}.voices figcaption b{color:var(--ink)}
+
+/* FAQ */
+#faq{padding-top:0}
+.fq{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(28px,5vw,80px)}
+.fq>div:first-child{position:sticky;top:110px;align-self:start}
+.more{margin-top:18px;color:var(--mut)}
+details{border-bottom:1px solid var(--line)}details:first-child{border-top:1px solid var(--line)}
+summary{list-style:none;cursor:pointer;padding:22px 52px 22px 0;font-weight:700;font-size:19px;letter-spacing:-.015em;line-height:1.35;position:relative}
+summary::-webkit-details-marker{display:none}
+summary:before,summary:after{content:"";position:absolute;right:8px;top:34px;width:18px;height:2.5px;border-radius:2px;background:var(--leaf);transition:transform .2s}
+summary:after{transform:rotate(90deg)}details[open] summary:after{transform:none}
+details p{padding:0 52px 24px 0;color:var(--mut);max-width:68ch}
+
+/* Penutup */
+.last{position:relative;color:#fff;text-align:center;padding:0}
+.last>svg{display:block;width:100%;height:auto;margin-bottom:-2px}
+.last>div{background:radial-gradient(48% 46% at 80% 47%,#0f8a5db3,#0f8a5d00),linear-gradient(#0a6b48,#04281c);padding:clamp(28px,4vw,56px) var(--gut) clamp(72px,8vw,112px)}
+.last h2{font-size:clamp(36px,5.4vw,72px);max-width:14em;margin-inline:auto}
+.last .lead{color:#dcf2e7;margin-inline:auto}.last .row{justify-content:center;margin-top:32px}
+footer{background:var(--deep);color:#bfd8cb;padding:36px var(--gut);font-size:15px}
+footer .w{display:flex;flex-wrap:wrap;align-items:center;gap:10px 26px}
+footer .logo{color:#fff}
+footer a:not(.logo){text-decoration:none;padding:10px 0}footer a:hover{text-decoration:underline}
+footer p{flex-basis:100%;border-top:1px solid #ffffff24;padding-top:20px;margin-top:10px;font-size:14px}
+
+@media(max-width:1000px){
+.s7,.s5{grid-column:span 12}.s3{grid-column:span 6}
+.pk,.voices,.fq{grid-template-columns:minmax(0,1fr)}.voices figure:first-child{grid-row:auto}
+.fq>div:first-child{position:static}.pk .main{order:-1}
+/* Jalur menjadi vertikal */
+.steps{display:block;padding:calc(250/700*100cqw) var(--gut) 0;max-width:680px;margin:auto}
+.land svg.wide{display:none}.soil{top:calc(240/700*100cqw - 2px)}
+.steps li:nth-child(n){margin:0;padding:0 0 18px 44px;position:relative}
+.steps li:before{content:"";position:absolute;left:12px;top:30px;bottom:-34px;width:4px;background:#ffffff33}
+.steps li:last-child:before{display:none}
+.steps li>span{position:absolute;left:12px;top:30px;bottom:-34px;width:4px;background:var(--glow);transform-origin:50% 0;transition:transform .9s linear}
+.steps li:last-child>span{display:none}
+.play .steps li:not(.on)>span,.play .steps li.now>span{transform:scaleY(0)}
+.steps li:after{content:"";position:absolute;left:3px;top:20px;width:22px;height:22px;border-radius:50%;background:var(--glow);border:5px solid #07402d;box-shadow:0 0 0 2px var(--glow);transition:background .4s}
+.play .steps li:not(.on):after{background:#fff;box-shadow:0 0 0 2px #ffffff66}
+.step{max-width:none}
+}
+@media(min-width:1001px){.land svg.tall{display:none}}
+@media(max-width:760px){
+#mb{display:block}
+nav .lk{display:none}nav .lk.keep{display:block;padding:11px 10px}
+nav.open .menu{display:grid}
+}
+.menu{display:none;position:absolute;left:0;right:0;top:calc(100% + 8px);background:#fff;border:1px solid #cfe3d8;border-radius:22px;padding:10px;box-shadow:0 20px 44px #07402d33}
+.menu a{padding:14px 16px;font-weight:600;border-radius:14px}.menu a:hover{background:var(--mint)}
+@media(max-width:620px){
+section{padding-inline:18px}
+.s3{grid-column:span 12}.s3 .ic{margin-bottom:14px}
+.main ul{columns:1}
+.shot{overflow-x:auto;border-radius:24px}.shot img{width:780px;max-width:none}
+.hero .btn,.last .btn{width:100%}
+summary{font-size:18px}
+}
+@media(max-width:460px){nav{padding-left:12px}.logo{font-size:16px;gap:8px}nav .logo i{width:32px;height:28px;background-size:23px}nav .btn{padding:8px 14px;font-size:15px;margin-left:2px}nav .lk.keep{padding:11px 8px;font-size:15px}#mb{width:44px;margin-left:4px}}
+@media(max-width:400px){nav .lk.keep{display:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}#again{display:none}}
+</style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Personal Wealth Planner","applicationCategory":"FinanceApplication","operatingSystem":"Web","url":"https://www.wealthplanner.id/","inLanguage":"id","offers":{"@type":"Offer","price":"149000","priceCurrency":"IDR","url":"https://www.wealthplanner.id/checkout.html?product=bundle"}}
+</script>
 </head>
 <body>
-  <div id="root"></div>
+<a class="skip" href="#isi">Langsung ke isi</a>
+<header>
+<nav id="nav" aria-label="Utama">
+  <a class="logo" href="/"><i></i>wealthplanner</a>
+  <a class="lk" href="#fitur">Fitur</a>
+  <a class="lk" href="#harga">Harga</a>
+  <a class="lk keep" href="https://app.wealthplanner.id">Login</a>
+  <a class="btn" href="#harga">Pilih Paket</a>
+  <button id="mb" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu"><i></i><i></i><i></i></button>
+  <div class="menu" id="menu"><a href="#fitur">Fitur</a><a href="#harga">Harga</a><a href="#faq">FAQ</a><a href="https://app.wealthplanner.id">Login</a></div>
+</nav>
+</header>
 
-  <!-- Inline tweak defaults (host rewrites this block) -->
-  <script>
-    window.__TWEAK_DEFAULTS__ = /*EDITMODE-BEGIN*/{
-      "dark": true,
-      "lang": "id",
-      "accent": "#5EE5B0",
-      "heroLayout": "stack"
-    }/*EDITMODE-END*/;
-  </script>
+<main id="isi">
+<section class="hero">
+  <h1>Nggak cuma nyatat ke mana uangmu pergi, tapi mengarahkan ke apa yang mau kamu capai</h1>
+  <p class="lead">Catat keuangan harianmu, hitung biaya impianmu, dan lihat seberapa dekat kamu ke sana. Semuanya di satu aplikasi: wealthplanner.id.</p>
+  <div class="row">
+    <a class="btn" href="/checkout.html?product=bundle">Daftar Sekarang</a>
+    <button class="btn line" type="button" disabled><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg>Demo Video (menyusul)</button>
+  </div>
+  <p class="fine">Sekali bayar Rp149.000, tanpa biaya bulanan untuk aplikasinya.</p>
+</section>
 
-  <script type="text/babel" src="tweaks-panel.jsx"></script>
-  <script type="text/babel" src="src/i18n.jsx"></script>
-  <script type="text/babel" src="src/icons.jsx"></script>
-  <script type="text/babel" src="src/ui.jsx"></script>
-  <script type="text/babel" src="src/data.jsx"></script>
-  <script type="text/babel" src="src/nav.jsx"></script>
-  <script type="text/babel" src="src/screens/home.jsx"></script>
-  <script type="text/babel" src="src/screens/hitung.jsx"></script>
-  <script type="text/babel" src="src/screens/calculator.jsx"></script>
-  <script type="text/babel" src="src/screens/products.jsx"></script>
-  <script type="text/babel" src="src/screens/product-detail.jsx"></script>
-  <script type="text/babel" src="src/screens/checkout.jsx"></script>
-  <script type="text/babel" src="src/screens/dashboard.jsx"></script>
-  <script type="text/babel" src="src/screens/booking.jsx"></script>
-  <script type="text/babel" src="src/screens/program.jsx"></script>
-  <script type="text/babel" src="src/screens/webinar.jsx"></script>
-  <script type="text/babel" src="src/screens/stubs.jsx"></script>
-  <script type="text/babel" src="src/app.jsx"></script>
+<section class="trail dark" id="jalur" aria-labelledby="jt">
+  <div class="land" aria-hidden="true">
+    <svg class="wide" viewBox="0 0 1440 422">
+      <defs><linearGradient id="far" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#d2f3e2"/><stop offset="1" stop-color="#8edcb7"/></linearGradient><linearGradient id="mid" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#7fdcb1"/><stop offset="1" stop-color="#2fae7c"/></linearGradient></defs>
+      <path fill="url(#far)" d="M0 330C190 215 330 300 520 215S860 130 1010 70s270-70 430-50v402H0Z"/>
+      <path fill="url(#mid)" d="M0 385c180-80 330-20 500-95s330-60 470-125 280-90 470-85v342H0Z"/>
+      <path fill="#0a6b48" d="M0 392C90 392 90 370 180 370c180 0 180-70 360-70s180-70 360-70 180-70 360-70c90 0 120-14 180-18v282H0Z"/>
+      <path fill="none" stroke="#ffffff59" stroke-width="7" stroke-linecap="round" d="M180 370c180 0 180-70 360-70s180-70 360-70 180-70 360-70"/>
+      <path id="road" class="lit-line" pathLength="1" d="M180 370c180 0 180-70 360-70s180-70 360-70 180-70 360-70"/>
+      <!-- 1 kalkulator -->
+      <g class="thing" data-k="0"><g transform="translate(142 262)"><rect width="76" height="98" rx="14" fill="#07402d"/><path d="M58 0h4a14 14 0 0 1 14 14v70a14 14 0 0 1-14 14h-4z" fill="#04281c"/><rect x="11" y="12" width="54" height="24" rx="6" fill="#3fe0a4"/><path d="M42 24h16" stroke="#07402d" stroke-width="5" stroke-linecap="round"/><g fill="#fff"><circle cx="19" cy="52" r="6"/><circle cx="38" cy="52" r="6"/><circle cx="19" cy="71" r="6"/><circle cx="38" cy="71" r="6"/></g><rect x="51" y="46" width="12" height="31" rx="6" fill="#3fe0a4"/></g></g>
+      <!-- 2 dompet -->
+      <g class="thing" data-k="1"><g transform="translate(490 204)"><path d="M14 22 74 2a8 8 0 0 1 10 6l5 18z" fill="#3fe0a4"/><rect y="18" width="104" height="68" rx="15" fill="#07402d"/><path d="M0 62h104v9a15 15 0 0 1-15 15H15A15 15 0 0 1 0 71z" fill="#04281c"/><path d="M104 40H78a13 13 0 0 0 0 26h26z" fill="#fff"/><circle cx="80" cy="53" r="5" fill="#0b7a50"/></g></g>
+      <!-- 3 tanaman -->
+      <g class="thing" data-k="2"><g transform="translate(852 106)"><path d="M48 78V30" stroke="#07402d" stroke-width="6" stroke-linecap="round"/><path d="M48 46C18 46 8 28 6 8c26 0 42 14 42 38z" fill="#0b7a50"/><path d="M48 34C48 12 64 0 90 0c0 22-14 36-42 34z" fill="#07402d"/><path d="M20 76h56l-6 34a8 8 0 0 1-8 7H34a8 8 0 0 1-8-7z" fill="#fff"/><path d="M58 76h18l-6 34a8 8 0 0 1-8 7h-9z" fill="#cfeadc"/><rect x="14" y="70" width="68" height="14" rx="6" fill="#fff"/></g></g>
+      <!-- 4 rumah -->
+      <g class="thing" data-k="3"><g transform="translate(1190 18)"><path d="M118 132V8" stroke="#07402d" stroke-width="5" stroke-linecap="round"/><path d="M120 10c14-8 22 8 38 0v28c-16 8-24-8-38 0z" fill="#3fe0a4"/><path d="M12 66h88v66H12z" fill="#fff"/><path d="M72 66h28v66H72z" fill="#cfeadc"/><path d="M0 70 56 22l56 48z" fill="#07402d"/><path d="M56 22l56 48H76z" fill="#04281c"/><path d="M42 132v-28a14 14 0 0 1 28 0v28z" fill="#0b7a50"/></g></g>
+      <g id="nodes"><circle class="node" cx="180" cy="370" r="13"/><circle class="node" cx="540" cy="300" r="13"/><circle class="node" cx="900" cy="230" r="13"/><circle class="node" cx="1260" cy="160" r="13"/></g>
+      <circle id="mark" r="11" cx="1260" cy="160" fill="#fff" stroke="#3fe0a4" stroke-width="7"/>
+    </svg>
+    <svg class="tall" viewBox="0 0 700 242">
+      <path fill="#c4eed8" d="M0 150C130 70 250 150 400 80s190-60 300-30v192H0Z"/>
+      <path fill="#4cc393" d="M0 200c150-70 260 0 400-60s200-50 300-30v132H0Z"/>
+      <path fill="#0a6b48" d="M0 226c170-10 260-10 380-40s200-20 320-16v72H0Z"/>
+      <g transform="translate(490 36)"><path d="M118 138V8" stroke="#07402d" stroke-width="5" stroke-linecap="round"/><path d="M120 10c14-8 22 8 38 0v28c-16 8-24-8-38 0z" fill="#3fe0a4"/><path d="M12 66h88v72H12z" fill="#fff"/><path d="M72 66h28v72H72z" fill="#cfeadc"/><path d="M0 70 56 22l56 48z" fill="#07402d"/><path d="M42 138v-34a14 14 0 0 1 28 0v34z" fill="#0b7a50"/></g>
+    </svg>
+    <div class="soil"></div>
+  </div>
+  <ol class="steps" id="steps">
+    <li><span></span><div class="step glass"><h3>Hitung Impian</h3><p>Rumah, sekolah anak, haji, atau pensiun: cari tahu butuh berapa dan kapan. <a href="https://app.wealthplanner.id/calculator">Coba gratis</a></p><div class="mini">DP rumah, 5 tahun lagi<b class="num">Rp120.000.000</b></div></div></li>
+    <li><span></span><div class="step glass"><h3>Kelola Keuangan</h3><p>Catat transaksi dan atur anggaran, supaya kelihatan berapa yang bisa disisihkan.</p><div class="mini">Bisa disisihkan bulan ini<b class="num">Rp2.000.000</b><div class="bar"><i style="width:74%"></i></div></div></div></li>
+    <li><span></span><div class="step glass"><h3>Kembangkan Kekayaan</h3><p>Pantau aset, utang, dan kekayaan bersihmu dari waktu ke waktu.</p><div class="mini">Kekayaan bersih<svg viewBox="0 0 240 84" aria-hidden="true"><path d="M2 78C30 74 40 54 70 58s40-26 72-22 40-24 60-20 24-8 36-12v78H2Z" fill="#3fe0a433"/><path class="grow" pathLength="1" d="M2 78C30 74 40 54 70 58s40-26 72-22 40-24 60-20 24-8 36-12" fill="none" stroke="#3fe0a4" stroke-width="4" stroke-linecap="round"/></svg></div></div></li>
+    <li><span></span><div class="step glass"><h3>Capai Impian</h3><p>Isi targetmu sedikit demi sedikit dan lihat progresnya sampai penuh.</p><div class="mini"><svg class="ring" viewBox="0 0 112 112" aria-hidden="true"><circle cx="56" cy="56" r="48" fill="none" stroke="#ffffff2e" stroke-width="12"/><circle class="grow" pathLength="1" cx="56" cy="56" r="48" fill="none" stroke="#3fe0a4" stroke-width="12" transform="rotate(-90 56 56)"/><text x="56" y="65">100%</text></svg>DP rumah tercapai<b class="num">Rp120.000.000</b></div></div></li>
+  </ol>
+  <div class="foot"><h2 id="jt">Dari impian sampai kejadian</h2><div><span>Angka contoh</span><button type="button" id="again">Putar ulang</button></div></div>
+</section>
+
+<section id="fitur"><div class="w">
+  <h2>Satu aplikasi untuk uang hari ini dan rencana nanti</h2>
+  <p class="lead">Mulai dari yang paling kamu butuhkan. Sisanya bisa menyusul.</p>
+  <div class="shot" tabindex="0" role="group" aria-label="Tampilan beranda aplikasi"><img src="/assets/home-app.webp" width="1440" height="960" loading="lazy" alt="Beranda aplikasi dengan kekayaan bersih, kalender, pengingat, saldo wallet, dan sisa anggaran"></div>
+  <div class="bento">
+    <article class="tile g big s7"><h3>Catat transaksi semudah cerita</h3><p>Tulis seperti sedang bercerita, foto struknya, atau isi manual. AI bantu merapikan catatannya.</p>
+      <div class="art"><span class="say">Makan siang Rp35.000 pakai BCA</span><div class="rec glass"><span><b>Makan siang</b><small>Dari wallet BCA</small></span><b class="num">−Rp35.000</b></div></div></article>
+    <article class="tile big s5"><h3>Anggaran yang kelihatan sisanya</h3><p>Tentukan batas tiap kategori, lalu cek berapa yang masih bisa dipakai bulan ini.</p>
+      <div class="art"><div class="ln"><span>Makan <b class="num">sisa Rp640.000</b></span><div class="bar"><i style="width:68%"></i></div></div><div class="ln"><span>Transportasi <b class="num">sisa Rp410.000</b></span><div class="bar"><i style="width:45%"></i></div></div><div class="ln"><span>Hiburan <b class="num">sisa Rp75.000</b></span><div class="bar"><i style="width:85%"></i></div></div></div></article>
+    <article class="tile big s5"><h3>Kekayaan bersih</h3><p>Lihat total aset dikurangi utang, lengkap dengan pergerakannya dari waktu ke waktu.</p>
+      <div class="art"><div class="ln"><span>Total aset <b class="num">Rp78.225.000</b></span><div class="bar"><i style="width:100%"></i></div></div><div class="ln"><span>Total utang <b class="num">Rp2.450.000</b></span><div class="bar"><i style="width:3.1%"></i></div></div><p class="num" style="font-size:clamp(30px,3vw,40px);margin-top:18px;line-height:1.1">Rp75.775.000</p></div></article>
+    <article class="tile m big s7"><h3>10 kalkulator keuangan</h3><p>Ubah rencana besar jadi angka yang jelas, lengkap dengan berapa yang perlu disisihkan.</p>
+      <div class="art"><ul class="chips"><li>KPR</li><li>Dana pendidikan</li><li>Dana pensiun</li><li>Haji dan umroh</li><li>Investasi</li><li>Pelunasan utang</li><li>Zakat dan wakaf</li><li>Warisan</li><li>Asuransi</li><li>Financial check-up</li></ul></div></article>
+    <article class="tile s3"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7a2 2 0 0 1 2-2h11v4M4 7v10a2 2 0 0 0 2 2h14V9H6a2 2 0 0 1-2-2z"/><path d="M16 14h.01"/></svg></span><h3>Semua saldo di satu tempat</h3><p>Pantau uang tunai, rekening bank, dan e-wallet tanpa buka aplikasi satu per satu.</p></article>
+    <article class="tile s3"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21V4h11l-2 4 2 4H5"/></svg></span><h3>Target impian</h3><p>Jadikan hasil hitungan sebagai target, lalu pantau progresnya.</p></article>
+    <article class="tile s3"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 0 1-8 8H4l2-3a8 8 0 1 1 14-5z"/><path d="M9 11h6M9 14h3"/></svg></span><h3>Asisten AI</h3><p>Tanya soal kondisi keuanganmu. Jawabannya memakai data yang kamu catat.</p></article>
+    <article class="tile s3"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="16" rx="3"/><path d="M4 10h16M8 3v4M16 3v4"/></svg></span><h3>Kalender dan pengingat</h3><p>Tandai tanggal bayar tagihan dan jadwal menabung supaya tidak terlewat.</p></article>
+  </div>
+  <p class="eg" style="margin-top:18px">Semua angka di atas adalah contoh.</p>
+  <p class="care">Mau membahas perlindungan untuk rencanamu? Kamu bisa ngobrol dengan Life Planner. <a href="/konsultasiasuransi">Lihat konsultasi asuransi</a></p>
+</div></section>
+
+<section id="harga" class="dark"><div class="w">
+  <h2>Bayar sekali, pakai aplikasinya seterusnya</h2>
+  <p class="lead">Tidak ada perpanjangan otomatis di paket mana pun.</p>
+  <div class="pk">
+    <article class="main"><span class="tag">Promo soft opening</span><h3>Personal Wealth Planner Lifetime</h3><p class="price num">Rp149.000</p><p class="per"><s>Rp249.000</s>, sekali bayar</p>
+      <ul><li>Transaksi, wallet, dan anggaran</li><li>Aset, utang, dan kekayaan bersih</li><li>10 kalkulator dan target</li><li>Kalender dan pengingat</li><li>Panduan penggunaan</li><li>Fitur AI selama 12 bulan, 300 kredit per 30 hari</li></ul>
+      <a class="btn end1" href="/checkout.html?product=bundle">Pilih Lifetime</a></article>
+    <article class="glass"><span class="tag">Tambahan</span><h3>AI PRO+</h3><p class="price num">Rp20.000</p><p class="per">per 30 hari, atau Rp199.000 per 12 bulan</p>
+      <ul><li>Untuk lanjut pakai AI setelah 12 bulan pertama</li><li>300 kredit AI per 30 hari</li><li>Catat transaksi dan foto struk dengan AI</li><li>Asisten AI</li></ul>
+      <p class="end1">Tersedia di dalam aplikasi, menu Pengaturan.</p></article>
+  </div>
+  <p class="note">1 kredit dipakai untuk 1 kali penggunaan AI. Pembayaran diproses lewat Xendit.</p>
+</div></section>
+
+<section id="testimoni"><div class="w">
+  <h2>Kata mereka yang sudah pakai</h2>
+  <div class="voices">
+    <figure><blockquote>“Buibu kayaknya harus punya sih 😂 Aku paling ngerasa kebantu pas ngitung kebutuhan sekolah anak. Dari yang tadinya cuma mikir ‘nanti gimana ya?’, sekarang jadi bisa mapping harus siapin berapa dan mulai dari kapan.”</blockquote><figcaption><b>Anya, 36</b><br>Ibu Rumah Tangga</figcaption></figure>
+    <figure><blockquote>“Gila sih, ini aplikasi bener-bener bantu rapihin keuangan gw. Gw bukan tipikal yang nyatet tiap hari, at least sekarang gw jadi lebih paham gimana budget-in uang dan tujuan finansial gw. Gokil.”</blockquote><figcaption><b>Randhika, 24</b><br>Trader</figcaption></figure>
+    <figure><blockquote>“Aku paling suka tools kalkulatornya. Selain buat ngatur keuangan sendiri, aku juga sering pakai buat bantu jelasin ke klien. Jadi kalau ngomongin angka dan kebutuhan finansial, penjelasannya jadi lebih gampang.”</blockquote><figcaption><b>Zahira, 28</b><br>Pebisnis</figcaption></figure>
+  </div>
+</div></section>
+
+<section id="faq"><div class="w fq">
+  <div><h2>Yang sering ditanyakan</h2><p class="more">Masih ada pertanyaan?<br><a href="https://wa.me/6285890065850">Tanya lewat WhatsApp 0858-9006-5850</a></p></div>
+  <div>
+    <details open><summary>Apa bedanya dengan aplikasi pencatat keuangan biasa?</summary><p>Aplikasi pencatat biasanya berhenti di uang masuk dan keluar. Di sini kamu juga bisa menghitung biaya impianmu, membuat target, dan memantau aset, utang, serta kekayaan bersih.</p></details>
+    <details><summary>Ini langganan atau sekali bayar?</summary><p>Aplikasinya sekali bayar. Fitur AI sudah termasuk selama 12 bulan pertama. Setelah itu kamu bebas mau lanjut dengan AI PRO+ atau tetap memakai aplikasi tanpa AI.</p></details>
+    <details><summary>Aku nggak paham financial planning. Tetap bisa pakai?</summary><p>Bisa. Kamu cukup isi angka yang kamu tahu, lalu kalkulatornya yang menghitung. Ada panduan penggunaan di dalam aplikasi.</p></details>
+    <details><summary>Apa yang perlu disiapkan sebelum mulai?</summary><p>Email aktif dan akun Google. Setelah bayar, kamu akan dipandu menyalin template Google Sheet dan menghubungkannya ke aplikasi.</p></details>
+    <details><summary>Dataku disimpan di mana?</summary><p>Catatan transaksimu tersimpan di Google Sheet pribadi di Google Drive kamu, yang dihubungkan ke aplikasi supaya bisa dibaca dan diperbarui. Untuk masuk, kamu memakai kode 6 digit yang dikirim ke emailmu.</p></details>
+    <details><summary>Bisa dipakai di HP?</summary><p>Bisa. Buka app.wealthplanner.id lewat browser di HP, tablet, atau laptop.</p></details>
+    <details><summary>Bisa dipakai bareng pasangan?</summary><p>Kamu dan pasangan bisa menghubungkan akun masing-masing. Untuk saat ini data keuangannya belum saling terlihat.</p></details>
+  </div>
+</div></section>
+
+<section class="last dark">
+  <svg viewBox="0 0 1440 190" aria-hidden="true"><path fill="#d2f3e2" d="M0 120C240 20 420 130 700 70s480-90 740-40v162H0Z"/><path fill="#4cc393" d="M0 160c260-80 460 10 720-50s480-60 720-30v112H0Z"/><path fill="#0a6b48" d="M0 178c300-40 520 0 780-26s440-40 660-22v62H0Z"/></svg>
+  <div><h2>Impianmu sudah ada. Yuk, siapkan jalannya.</h2><p class="lead">Mulai dari satu hitungan dan satu catatan hari ini.</p>
+  <div class="row"><a class="btn lit" href="/checkout.html?product=bundle">Daftar Sekarang</a><a class="btn ghost" href="https://app.wealthplanner.id">Sudah punya akun? Login</a></div></div>
+</section>
+</main>
+
+<footer class="dark"><div class="w">
+  <a class="logo" href="/"><i></i>wealthplanner</a>
+  <a href="#fitur">Fitur</a><a href="#harga">Harga</a><a href="#faq">FAQ</a><a href="https://wa.me/6285890065850">WhatsApp</a><a href="/konsultasiasuransi">Konsultasi asuransi</a>
+  <p>Hasil kalkulator adalah simulasi, bukan saran investasi atau penawaran kredit.<br>© 2026 wealthplanner.id</p>
+</div></footer>
+
+<script>
+{
+  const $ = (s) => document.querySelector(s);
+
+  // Menu di layar kecil
+  const nav = $('#nav'), mb = $('#mb');
+  const setMenu = (open) => { nav.classList.toggle('open', open); mb.setAttribute('aria-expanded', open); };
+  mb.addEventListener('click', () => setMenu(!nav.classList.contains('open')));
+  $('#menu').addEventListener('click', () => setMenu(false));
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && nav.classList.contains('open')) { setMenu(false); mb.focus(); } });
+  document.addEventListener('click', (e) => { if (!nav.contains(e.target)) setMenu(false); });
+
+  // Jalur empat langkah: berjalan sekali saat terlihat, lalu berhenti dalam keadaan lengkap.
+  const trail = $('#jalur'), road = $('#road'), mark = $('#mark');
+  const items = [...document.querySelectorAll('#steps li')];
+  const things = [...document.querySelectorAll('.thing')], nodes = [...document.querySelectorAll('.node')];
+  const LEG = 1500, HOLD = 700, last = items.length - 1;
+  const total = road.getTotalLength();
+  let frame = 0;
+
+  const show = (progress) => { // 0..3, satu angka per langkah
+    const now = Math.floor(progress + 1e-6);
+    items.forEach((li, i) => { li.classList.toggle('on', i <= now); li.classList.toggle('now', i === now && now < last); });
+    things.forEach((g, i) => g.classList.toggle('on', i <= now));
+    nodes.forEach((c, i) => c.classList.toggle('on', i <= now));
+    road.style.strokeDashoffset = 1 - progress / last;
+    const p = road.getPointAtLength(total * progress / last);
+    mark.setAttribute('cx', p.x); mark.setAttribute('cy', p.y);
+  };
+  const finish = () => { trail.classList.remove('play'); show(last); };
+  const play = () => {
+    cancelAnimationFrame(frame);
+    trail.classList.add('play');
+    const start = performance.now();
+    const tick = (t) => {
+      const time = Math.max(0, t - start - HOLD), leg = Math.floor(time / (LEG + HOLD));
+      if (leg >= last) return finish();
+      const x = Math.min(1, (time - leg * (LEG + HOLD)) / LEG);
+      show(leg + (x < 1 ? x * x * (3 - 2 * x) * .9999 : 1));
+      frame = requestAnimationFrame(tick);
+    };
+    show(0);
+    frame = requestAnimationFrame(tick);
+  };
+
+  finish();
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    $('#again').addEventListener('click', play);
+    const seen = new IntersectionObserver((entries) => {
+      if (entries.some((e) => e.isIntersecting)) { seen.disconnect(); play(); }
+    }, { threshold: 0.25 });
+    seen.observe(trail);
+  }
+}
+</script>
 </body>
 </html>
