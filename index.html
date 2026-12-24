@@ -79,8 +79,6 @@ h1 b{font-weight:700;color:var(--mid);background:linear-gradient(#8DEBC4,#8DEBC4
 .wm{position:absolute;left:50%;top:-.4em;transform:translateX(-50%);font-weight:700;font-size:min(15.2vw,250px);line-height:1;letter-spacing:-.05em;color:#ffffffa6;pointer-events:none;user-select:none}
 .mon{position:relative;transform:rotateX(calc(var(--t,0)*13deg)) scale(calc(1 - var(--t,0)*.035));transform-origin:50% 100%;border-radius:22px;padding:11px;background:#07100c;box-shadow:0 0 0 1px #33443c inset,0 50px 80px -40px #042117a6;text-align:left;scroll-margin-top:78px}
 .stand{height:54px;width:190px;margin:auto;background:linear-gradient(90deg,#8D9A94,#E7EDEA 18% 34%,transparent 34.2% 65.8%,#E7EDEA 66% 82%,#8D9A94);-webkit-mask:linear-gradient(#000 40%,#0006);mask:linear-gradient(#000 40%,#0006)}
-.eg{font-size:14px;color:#41544A}
-.hero>.eg{padding:12px 0 0}
 
 /* Aplikasi contoh: benar-benar bisa dipakai */
 .scr{position:relative;display:grid;grid-template-columns:184px minmax(0,1fr);height:604px;border-radius:13px;overflow:hidden;background:#EEF3F0;font-size:14px;line-height:1.4}
@@ -162,7 +160,7 @@ input[type=range]{width:100%;height:32px;margin:0;accent-color:var(--mid);cursor
 .kr li svg{width:27px;height:27px}
 .kt{position:relative;max-width:660px;padding-inline:20px}
 .kt h2{font-size:clamp(28px,3.3vw,44px);line-height:1.16}.kt p{margin:20px auto 0;color:#C6D9CF;font-size:18px;max-width:33em}.kt p b{font-weight:500;color:var(--mint)}
-.kt p.ans{margin-top:24px;padding-top:24px;color:#fff;font-size:clamp(19px,1.7vw,22px);line-height:1.4;position:relative}.kt .ans:before{content:"";position:absolute;top:0;left:50%;width:64px;height:2px;margin-left:-32px;border-radius:2px;background:var(--mint)}
+
 /* Cara kerja: logo di tengah, tujuh langkah searah jarum jam. */
 .hub{position:relative;display:grid;grid-template-columns:minmax(0,1fr) 300px minmax(0,1fr);grid-template-areas:"g a b" "g o c" "f o c" "f e d";grid-template-rows:auto;gap:18px 56px;margin:38px 0 0;padding:0;list-style:none}
 .hub{grid-template-areas:"g a b" "f o c" "e . d";align-items:center;row-gap:26px}
@@ -331,15 +329,13 @@ nav .logo{font-size:14px;gap:6px}nav .logo i{width:28px;height:28px}nav .btn{whi
     </form></div>
     </div></div><div class="stand"></div>
   </div>
-  <p class="eg">Aplikasi contoh, silakan dicoba. Angkanya bukan data asli dan isianmu tidak disimpan.</p>
 </section>
 
 <section class="kenapa" aria-labelledby="kt"><div class="kr">
   <svg viewBox="0 0 1180 700" aria-hidden="true"><ellipse cx="590" cy="350" rx="520" ry="280" stroke="#fff" stroke-opacity=".2" stroke-dasharray="3 9"/><ellipse cx="590" cy="350" rx="430" ry="222" stroke="#35DC9A" stroke-opacity=".32" stroke-dasharray="900 5000"/><ellipse cx="590" cy="350" rx="586" ry="342" stroke="#35DC9A" stroke-opacity=".22" stroke-dasharray="1300 5000" stroke-dashoffset="-1500"/></svg>
   <ul aria-label="Contoh impian"><li style="--d:0.00%;--p:34%"><span><svg aria-hidden="true"><use href="#i-rumah2"/></svg></span>Rumah</li><li style="--d:14.29%;--p:52%"><span><svg aria-hidden="true"><use href="#i-cincin"/></svg></span>Menikah</li><li style="--d:28.57%;--p:41%"><span><svg aria-hidden="true"><use href="#i-mobil"/></svg></span>Mobil</li><li style="--d:42.86%;--p:22%"><span><svg aria-hidden="true"><use href="#i-school"/></svg></span>Pendidikan</li><li style="--d:57.14%;--p:18%"><span><svg aria-hidden="true"><use href="#i-kabah"/></svg></span>Haji</li><li style="--d:71.43%;--p:9%"><span><svg aria-hidden="true"><use href="#i-clock"/></svg></span>Pensiun</li><li style="--d:85.71%;--p:14%"><span><svg aria-hidden="true"><use href="#i-waris"/></svg></span>Warisan</li></ul>
   <div class="kt"><h2 id="kt">Pernah nggak, kamu punya impian, udah rutin nabung tapi kok belum tercapai?</h2>
-    <p>Itu semua karena kamu belum menghitung faktor <b>inflasi</b>, <b>berapa yang harus disisihkan</b>, <b>return</b> dan <b>risikonya</b>.</p>
-    <p class="ans">Di wealthplanner, kamu bisa mapping tujuan keuanganmu secara terukur.</p></div>
+    <p>Itu semua karena kamu belum menghitung faktor <b>inflasi</b>, <b>berapa yang harus disisihkan</b>, <b>return</b> dan <b>risikonya</b>.</p></div>
 </div></section>
 
 <section id="impian" aria-labelledby="jt"><div class="w">
@@ -354,14 +350,13 @@ nav .logo{font-size:14px;gap:6px}nav .logo i{width:28px;height:28px}nav .btn{whi
 </div></section>
 
 <section id="cara"><div class="w">
-  <h2 style="text-align:center">Cara Kerja <span>wealthplanner</span></h2>
+  <h2 style="text-align:center">Gimana cara <span>pakainya?</span></h2>
   <ol class="hub"><li class="orbw" aria-hidden="true"><div class="orb"></div></li><li style="grid-area:a"><b class="no"><span class="ico"><svg aria-hidden="true"><use href="#i-calc"/></svg></span>Langkah 1</b><h3>Hitung tujuan keuangan</h3><p>Cari tahu dana yang dibutuhkan dan setoran per bulannya.</p></li><li style="grid-area:b"><b class="no"><span class="ico"><svg aria-hidden="true"><use href="#i-pie"/></svg></span>Langkah 2</b><h3>Budgeting pemasukan dan pengeluaran</h3><p>Tentukan batas tiap kategori, lalu lihat sisanya.</p></li><li style="grid-area:c"><b class="no"><span class="ico"><svg aria-hidden="true"><use href="#i-trx"/></svg></span>Langkah 3</b><h3>Catat keuangan</h3><p>Tulis seperti cerita, foto struk, atau isi manual.</p></li><li style="grid-area:d"><b class="no"><span class="ico"><svg aria-hidden="true"><use href="#i-bars"/></svg></span>Langkah 4</b><h3>Pantau kekayaan</h3><p>Lihat total aset dikurangi utang dan pergerakannya.</p></li><li style="grid-area:e"><b class="no"><span class="ico"><svg aria-hidden="true"><use href="#i-up"/></svg></span>Langkah 5</b><h3>Kembangkan Kekayaan</h3><p>Simulasikan investasi dan pantau aset yang kamu punya.</p></li><li style="grid-area:f"><b class="no"><span class="ico"><svg aria-hidden="true"><use href="#i-shield"/></svg></span>Langkah 6</b><h3>Lindungi Kekayaan</h3><p>Hitung kebutuhan asuransi supaya rencanamu tetap jalan.</p></li><li style="grid-area:g"><b class="no"><span class="ico"><svg aria-hidden="true"><use href="#i-ai"/></svg></span>Langkah 7</b><h3>Konsultasi keuangan: AI/Manusia</h3><p>Tanya Asisten AI, atau <a href="/konsultasiasuransi">ngobrol dengan Life Planner</a>.</p></li><svg id="hl" aria-hidden="true"></svg></ol>
 </div></section>
 
 <section id="fitur"><div class="w">
   <div class="top"><h2>Fitur Utama</h2><div class="nx"><button type="button" id="pv" aria-label="Geser ke kiri" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" id="nt" aria-label="Geser ke kanan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div></div>
   <ul class="rail" id="rail" tabindex="0" aria-label="Layar aplikasi, bisa digeser"><li><h3>Beranda</h3><p>Kekayaan bersih, saldo, dan anggaran dalam satu layar.</p><div class="fr"><img src="/assets/fitur/beranda.webp" width="560" height="1149" loading="lazy" decoding="async" alt="Layar Beranda berisi kekayaan bersih dan grafik pergerakannya"></div></li><li><h3>Catat dengan AI</h3><p>Tulis seperti cerita atau foto struknya.</p><div class="fr"><img src="/assets/fitur/catat.webp" width="560" height="1149" loading="lazy" decoding="async" alt="Layar catat transaksi dengan AI dan foto struk"></div></li><li><h3>Transaksi</h3><p>Semua pemasukan dan pengeluaran, mudah dicari.</p><div class="fr"><img src="/assets/fitur/transaksi.webp" width="560" height="1149" loading="lazy" decoding="async" alt="Layar daftar transaksi"></div></li><li><h3>Wallet</h3><p>Saldo tunai, bank, dan e-wallet di satu tempat.</p><div class="fr"><img src="/assets/fitur/wallet.webp" width="560" height="1149" loading="lazy" decoding="async" alt="Layar Wallet berisi saldo tiap dompet"></div></li><li><h3>Anggaran</h3><p>Bandingkan rencana dan realisasi tiap bulan.</p><div class="fr"><img src="/assets/fitur/anggaran.webp" width="560" height="1149" loading="lazy" decoding="async" alt="Layar anggaran bulanan"></div></li><li><h3>Target</h3><p>Pantau progres tiap impianmu.</p><div class="fr"><img src="/assets/fitur/target.webp" width="560" height="1149" loading="lazy" decoding="async" alt="Layar Target berisi progres dana kuliah anak"></div></li><li><h3>Kekayaan bersih</h3><p>Ikuti pergerakan aset dan utangmu.</p><div class="fr"><img src="/assets/fitur/laporan.webp" width="560" height="1149" loading="lazy" decoding="async" alt="Layar laporan kekayaan bersih"></div></li><li><h3>Kalender dan pengingat</h3><p>Tandai tagihan dan jadwal menabung.</p><div class="fr"><img src="/assets/fitur/kalender.webp" width="560" height="1149" loading="lazy" decoding="async" alt="Layar kalender dan pengingat pembayaran"></div></li><li><h3>Asisten AI</h3><p>Tanya soal kondisi keuanganmu sendiri.</p><div class="fr"><img src="/assets/fitur/ai.webp" width="560" height="1149" loading="lazy" decoding="async" alt="Layar percakapan dengan Asisten AI"></div></li></ul>
-  <p class="more" style="margin-top:0">Layar asli aplikasi wealthplanner. Semua angkanya contoh.</p>
 </div></section>
 
 <section id="harga"><div class="w">
@@ -406,8 +401,8 @@ nav .logo{font-size:14px;gap:6px}nav .logo i{width:28px;height:28px}nav .btn{whi
 
 <footer><div class="w">
   <a class="logo" href="/"><i></i>wealthplanner</a>
-  <a href="#fitur">Fitur</a><a href="#harga">Harga</a><a href="#faq">FAQ</a><a href="https://wa.me/6285890065850">WhatsApp</a><a href="/konsultasiasuransi">Konsultasi asuransi</a>
-  <p>Hasil kalkulator adalah simulasi, bukan saran investasi atau penawaran kredit.<br>© 2026 wealthplanner.id</p>
+  <a href="#fitur">Fitur</a><a href="#harga">Harga</a><a href="#faq">FAQ</a>
+  <p>© 2026 wealthplanner.id</p>
 </div><div class="wm" aria-hidden="true">wealthplanner</div></footer>
 
 <script>
