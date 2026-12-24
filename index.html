@@ -14,7 +14,7 @@ if (/[?&]screen=/.test(location.search)) location.replace('/lama.html' + locatio
 <meta property="og:locale" content="id_ID">
 <meta property="og:url" content="https://www.wealthplanner.id/">
 <meta property="og:title" content="wealthplanner.id | Aplikasi Budgeting &amp; Perencanaan Keuangan Terlengkap">
-<meta property="og:description" content="Semua bisa: hitung impian, budgeting keuangan, catat uang pakai AI, konsultasi AI, sampai konsultasi manusia.">
+<meta property="og:description" content="Semua bisa: hitung impian, budgeting pakai AI, pantau kekayaan, konsultasi dengan AI dan ahli, sampai capai tujuan keuangan.">
 <meta property="og:image" content="https://www.wealthplanner.id/assets/og-home.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#ffffff">
@@ -70,10 +70,10 @@ h1{font-size:clamp(35px,4.3vw,58px);line-height:1.06}h1 span{display:block;color
 h1 b{font-weight:700;color:var(--mid);background:linear-gradient(#8DEBC4,#8DEBC4) 0 88%/100% .17em no-repeat;-webkit-box-decoration-break:clone;box-decoration-break:clone}
 .can{display:flex;justify-content:center;align-items:center;gap:12px;margin-top:20px;font-size:clamp(20px,2vw,27px);font-weight:500;letter-spacing:-.015em;line-height:1.2;perspective:700px}
 .can ul{display:grid;list-style:none;margin:0;padding:0}
-.can li{grid-area:1/1;display:grid;place-items:center;padding:9px 20px 10px;border-radius:15px;background:#9CF0CB;color:#000;box-shadow:0 12px 26px -14px #0b7a5299;backface-visibility:hidden;animation:flip 11s infinite both}
-.can li:nth-child(2){animation-delay:2.2s}.can li:nth-child(3){animation-delay:4.4s}.can li:nth-child(4){animation-delay:6.6s}.can li:nth-child(5){animation-delay:8.8s}
+.can li{grid-area:1/1;display:grid;place-items:center;padding:9px 20px 10px;border-radius:15px;background:#9CF0CB;color:#000;box-shadow:0 12px 26px -14px #0b7a5299;backface-visibility:hidden;animation:flip 13.2s infinite both}
+.can li:nth-child(2){animation-delay:2.2s}.can li:nth-child(3){animation-delay:4.4s}.can li:nth-child(4){animation-delay:6.6s}.can li:nth-child(5){animation-delay:8.8s}.can li:nth-child(6){animation-delay:11s}
 .can:hover li{animation-play-state:paused}
-@keyframes flip{0%{opacity:0;transform:rotateX(-90deg)}3%,17%{opacity:1;transform:none}20%,100%{opacity:0;transform:rotateX(90deg)}}
+@keyframes flip{0%{opacity:0;transform:rotateX(-90deg)}2.5%,14.2%{opacity:1;transform:none}16.6%,100%{opacity:0;transform:rotateX(90deg)}}
 .hero .row{justify-content:center;margin-top:22px;position:relative;z-index:2}
 .stage{position:relative;max-width:1080px;margin:clamp(30px,3.4vw,48px) auto 0;perspective:1700px}
 .wm{position:absolute;left:50%;top:-.4em;transform:translateX(-50%);font-weight:700;font-size:min(15.2vw,250px);line-height:1;letter-spacing:-.05em;color:#ffffffa6;pointer-events:none;user-select:none}
@@ -257,8 +257,9 @@ nav{width:auto;padding-left:11px}nav .logo{margin-right:auto}#mb{display:block}n
 .last .btn,.hero .row .btn{width:100%;max-width:340px}
 .hero .row .btn:not(.line){justify-content:space-between}.last .btn:not(.line){justify-content:space-between}
 }
-@media(max-width:374px){
+@media(max-width:380px){
 .dock [aria-current=page]{width:40px;padding:0}.dock [aria-current=page] b{position:absolute;width:1px;height:1px;clip-path:inset(50%)}
+.hero .can{font-size:16.5px;gap:7px;white-space:nowrap}.hero .can li{padding-inline:11px}
 nav .logo{font-size:14px;gap:6px}nav .logo i{width:28px;height:28px}nav .btn{white-space:nowrap;font-size:15px;margin-left:4px}
 .scr .k3.s6{grid-column:span 12}.seg button{padding:5px 8px}nav .btn{padding:4px 12px}
 }
@@ -291,7 +292,7 @@ nav .logo{font-size:14px;gap:6px}nav .logo i{width:28px;height:28px}nav .btn{whi
 <main id="isi">
 <section class="hero">
   <h1>#1 Aplikasi <b>Budgeting</b> <span>&amp; <b>Financial Planning</b> Terlengkap!</span></h1>
-  <div class="can"><p>Semua bisa</p><ul><li>Hitung Impian</li><li>Budgeting Keuangan</li><li>Catat Uang Pake AI</li><li>Konsultasi AI</li><li>Konsultasi Manusia</li></ul></div>
+  <div class="can"><p>Semua bisa</p><ul><li>Hitung Impian</li><li>Budgeting Pakai AI</li><li>Pantau Kekayaan</li><li>Konsultasi dengan AI</li><li>Konsultasi dengan Ahli</li><li>Capai tujuan keuangan</li></ul></div>
   <div class="row">
     <a class="btn" href="/checkout.html?product=bundle">Daftar Sekarang<i class="ar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></i></a>
     <button class="btn line" type="button" disabled><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg>Demo Video (menyusul)</button>
