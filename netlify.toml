@@ -20,6 +20,11 @@
   status = 200
 
 [[redirects]]
+  from = "/kalkulator/*"
+  to = "/kalkulator/index.html"
+  status = 200
+
+[[redirects]]
   from = "/*"
   to = "/index.html"
   status = 200
