@@ -112,6 +112,10 @@
       "destination": "/app/index.html"
     },
     {
+      "source": "/tentang",
+      "destination": "/tentang.html"
+    },
+    {
       "source": "/konsultasiasuransi",
       "destination": "/konsultasi-asuransi.html"
     },
