@@ -185,18 +185,15 @@ input[type=range]{width:100%;height:32px;margin:0;accent-color:var(--mid);cursor
 .rail .fr{margin-top:auto;height:400px;overflow:hidden;border-radius:34px 34px 0 0;padding:7px 7px 0;background:#07100c;box-shadow:0 0 0 1px #33443c inset,0 20px 44px -18px #04211799}.rail img{background:#EEF3F0;display:block;width:100%;height:auto;border-radius:28px 28px 0 0}
 .more a{color:var(--mid);font-weight:500;text-underline-offset:3px}
 
-/* Dua layar, data milik pengguna, terang dan gelap */
+/* Fleksibel, privasi, sharing account */
 #nyaman{padding-top:0}
-.ny{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:18px;margin-top:30px}
-.ny article{border-radius:26px;padding:26px;overflow:hidden;background:#fff;box-shadow:0 0 0 1px var(--line),var(--sh)}
+.ny{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:30px}
+.ny article{display:flex;flex-direction:column;min-height:410px;border-radius:26px;padding:26px;overflow:hidden;background:#fff;box-shadow:0 0 0 1px var(--line),var(--sh)}
 .ny h3{margin:0;font-size:22px;letter-spacing:-.02em}.ny p{margin-top:8px;color:var(--mut);line-height:1.5;max-width:30em}
-.ny .n1{grid-row:span 2;display:flex;flex-direction:column;color:#fff;background:radial-gradient(80% 60% at 70% 110%,#19AE77 0,transparent 100%),var(--deep);box-shadow:none}.ny .n1 p{color:#C4E2D5}
-.dv{position:relative;margin-top:auto;height:350px}.dv img{position:absolute;display:block;height:auto}
-.dv .lp{left:0;top:34px;width:122%;border-radius:14px;box-shadow:0 0 0 6px #07100c,0 30px 60px -20px #000}
-.dv .hp{right:6px;top:112px;width:172px;border-radius:24px;box-shadow:0 0 0 6px #07100c,0 20px 50px -8px #000}
-.kd{display:flex;gap:8px;margin-top:22px}.kd b{display:grid;place-items:center;flex:1;max-width:52px;height:56px;border-radius:14px;background:var(--tint);color:#06573A;font-size:25px;font-weight:500}
-.ny .n3{display:grid;grid-template-columns:minmax(0,1fr) 210px;gap:20px;padding-block:0;background:linear-gradient(120deg,#fff,#D8F5E7)}.n3>div:first-child{padding-block:26px}
-.tg2{position:relative;height:208px;margin-top:26px}.tg2 img{position:absolute;inset:0 0 auto;width:100%;height:auto;border-radius:24px;box-shadow:0 0 0 5px #07100c}.tg2 img+img{clip-path:polygon(62% 0,100% 0,100% 100%,20% 100%);box-shadow:none}
+.ny .n1{color:#fff;background:radial-gradient(90% 60% at 70% 110%,#19AE77 0,transparent 100%),var(--deep);box-shadow:none}.ny .n1 p{color:#C4E2D5}
+.ny .n3{background:linear-gradient(160deg,#fff,#CDF3E1)}
+.gb{display:block;width:100%;max-width:330px;margin:auto auto 0;padding-top:22px;overflow:hidden}.n3 .gb{margin-bottom:-26px;padding-top:14px}.gb text{font-family:inherit}
+.ny small{display:block;margin-top:10px;font-size:14px;line-height:1.4;color:#33483E}
 
 /* Fitur */
 #fitur{background:radial-gradient(46% 38% at 50% 38%,#B5F1D6 0,transparent 100%)}
@@ -267,7 +264,7 @@ footer p{flex-basis:100%;font-size:14px;margin-top:10px}
 footer .wm{position:static;transform:none;text-align:center;font-size:min(15.2vw,280px);height:.86em;margin:14px calc(-1*var(--gut)) 0;color:#ffffffb3}
 
 @media(max-width:940px){
-.voices,.pk,.lini,.ny{grid-template-columns:minmax(0,1fr)}.ny .n1{grid-row:auto}
+.voices,.pk,.lini,.ny{grid-template-columns:minmax(0,1fr)}.ny{max-width:560px;margin-inline:auto}.ny article{min-height:0}
 .scr{grid-template-columns:160px minmax(0,1fr)}
 .scr .k3,.scr .k5,.scr .k6,.scr .k7,.scr .k8,.scr .k4{grid-column:span 12}.scr .k4.s6,.scr .k3{grid-column:span 6}
 }
@@ -287,7 +284,7 @@ footer .wm{position:static;transform:none;text-align:center;font-size:min(15.2vw
 @media(max-width:700px){.rail li{width:min(78vw,300px)}.nx{display:none}
 
 nav{width:auto;padding-left:11px}nav .logo{margin-right:auto}#mb{display:block}nav .lk{display:none}nav.open .menu{display:grid}nav .btn{padding:4px 16px}
-@media(max-width:480px){.ny article{padding:22px}.ny .n3{grid-template-columns:minmax(0,1fr);gap:0;padding-block:0}.n3>div:first-child{padding-block:22px 0}.tg2{width:230px;margin:22px auto 0}.dv{height:300px}.dv .lp{width:max(150%,480px)}.dv .hp{width:140px;top:104px}.kd{gap:6px}.kd b{height:50px;font-size:22px}}
+@media(max-width:480px){.ny article{padding:22px}.n3 .gb{margin-bottom:-22px}}
 /* Di HP, aplikasi contohnya tampil dalam bingkai HP. */
 .mon{max-width:384px;margin:auto;padding:8px;border-radius:46px;transform:none;box-shadow:0 0 0 1px #33443c inset,0 26px 50px -30px #042117}.stand{display:none}.hero{padding-bottom:26px}
 .scr{display:block;height:656px;border-radius:38px}
@@ -391,12 +388,12 @@ nav .logo{font-size:14px;gap:6px}nav .logo i{width:28px;height:28px}nav .btn{whi
 <section id="nyaman" aria-labelledby="nt2"><div class="w">
   <h2 id="nt2">Buka di mana saja, <span>datanya tetap punyamu</span></h2>
   <div class="ny">
-    <article class="n1"><h3>Satu akun, dua layar</h3><p>Catat dari HP di jalan, cek laporannya di laptop. Cukup buka browser, tanpa unduh aplikasi.</p>
-      <div class="dv"><img class="lp" src="/assets/fitur/laptop.webp" width="1200" height="750" loading="lazy" decoding="async" alt="Beranda aplikasi di laptop"><img class="hp" src="/assets/fitur/beranda-terang.webp" width="560" height="847" loading="lazy" decoding="async" alt="Beranda aplikasi di HP dengan angka yang sama"></div></article>
-    <article class="n2"><h3>Bukumu, kamu yang pegang</h3><p>Kami tidak minta akses rekening. Transaksimu tercatat di Google Sheet di Drive-mu sendiri, dan masuknya pakai kode dari emailmu.</p>
-      <div class="kd" aria-hidden="true"><b>4</b><b>0</b><b>7</b><b>2</b><b>9</b><b>1</b></div></article>
-    <article class="n3"><div><h3>Terang atau gelap</h3><p>Layarnya bisa diganti ke mode gelap sekali ketuk, biar enak dilihat malam hari.</p></div>
-      <div class="tg2"><img src="/assets/fitur/beranda-terang.webp" width="560" height="847" loading="lazy" decoding="async" alt="Aplikasi dalam mode terang"><img src="/assets/fitur/beranda-gelap.webp" width="560" height="847" loading="lazy" decoding="async" alt="Aplikasi dalam mode gelap"></div></article>
+    <article class="n1"><h3>Fleksibel di perangkat apa pun</h3><p>Buka dari HP atau PC, sesukamu. Bentuknya web app, jadi tinggal buka browser tanpa unduh aplikasi.</p>
+      <svg class="gb" viewBox="0 0 300 220" role="img" aria-label="Aplikasi wealthplanner di HP dan laptop"><defs><linearGradient id="ngr" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#1DB67E"/><stop offset="1" stop-color="#06573A"/></linearGradient><linearGradient id="nlk" x1="0" y1="0" x2=".7" y2="1"><stop stop-color="#2CC98F"/><stop offset="1" stop-color="#064A32"/></linearGradient></defs><rect x="16" y="34" width="216" height="142" rx="12" fill="#07100C" stroke="#3C5A4D" stroke-width="1.5"/><rect x="24" y="42" width="200" height="126" rx="6" fill="#0D3B2A"/><path d="M36 148c26-4 34-24 58-24s28-26 50-28 30-22 62-30" fill="none" stroke="#35DC9A" stroke-width="3" stroke-linecap="round" opacity=".55"/><g fill="#fff" opacity=".22"><rect x="36" y="56" width="52" height="7" rx="3.5"/><rect x="36" y="70" width="84" height="12" rx="6"/></g><path d="M2 176h244v3c0 5-4 9-9 9H11c-5 0-9-4-9-9z" fill="#C9E9DA"/><path d="M100 176h48c0 4-3 6-7 6h-34c-4 0-7-2-7-6z" fill="#8FBFA8"/><rect x="180" y="20" width="102" height="196" rx="22" fill="#07100C" stroke="#4A6A5C" stroke-width="1.5"/><rect x="187" y="27" width="88" height="182" rx="16" fill="#F2FBF6"/><rect x="217" y="33" width="28" height="7" rx="3.5" fill="#07100C"/><rect x="203" y="74" width="56" height="56" rx="15.7" fill="url(#ngr)"/><image href="/assets/brand/logo-mark-white-96.png" x="213.6" y="84.6" width="34.7" height="34.7"/><text x="231" y="151" text-anchor="middle" font-size="11.5" font-weight="500" fill="#042117">wealthplanner</text><rect x="209" y="196" width="44" height="4" rx="2" fill="#042117" opacity=".3"/></svg></article>
+    <article class="n2"><h3>Privasi aman</h3><p>Catatanmu tersimpan di Google Sheet milikmu, dan pengguna lain tidak bisa melihatnya. Masuknya pakai kode dari emailmu.</p>
+      <svg class="gb" viewBox="0 0 300 220" role="img" aria-label="Gembok terkunci"><circle cx="150" cy="116" r="100" fill="#E4F6ED"/><circle cx="150" cy="116" r="100" fill="none" stroke="#0B7A52" stroke-opacity=".35" stroke-width="1.5" stroke-dasharray="5 7"/><path d="M112 104V74a38 38 0 0 1 76 0v30" fill="none" stroke="#042117" stroke-width="16"/><path d="M107 74a43 43 0 0 1 22-37" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="3" stroke-linecap="round"/><rect x="88" y="96" width="124" height="98" rx="26" fill="url(#nlk)"/><path d="M92 122c0-13 9-22 22-22h72" fill="none" stroke="#fff" stroke-opacity=".45" stroke-width="2.5" stroke-linecap="round"/><path d="M150 126a13 13 0 0 1 7 24l4 19h-22l4-19a13 13 0 0 1 7-24z" fill="#fff"/></svg></article>
+    <article class="n3"><h3>Sharing account</h3><p>Buat pasutri yang mengatur uang bareng. Hubungkan akunmu dengan akun pasangan, tanpa berbagi password.</p>
+      <small>Saat ini akunnya terhubung, tetapi data keuangan masing-masing masih terpisah.</small><svg class="gb" viewBox="0 0 300 220" role="img" aria-label="Dua tangan pasangan, masing-masing memegang HP"><g transform="translate(38 24) rotate(-7 39 73)"><path d="M-12 104C-14 84 4 66 30 66h46v66c0 22-10 34-20 44v60H0v-58c-8-16-11-40-12-74z" fill="#9BE6C6"/><path d="M-4 178h66c4 0 6 2 6 6v90H-10v-90c0-4 2-6 6-6z" fill="#0B7A52"/><rect width="78" height="146" rx="17" fill="#07100C"/><rect x="5" y="5" width="68" height="136" rx="12" fill="#F2FBF6"/><rect x="28" y="10" width="22" height="5" rx="2.5" fill="#07100C"/><rect x="21" y="44" width="36" height="36" rx="10.1" fill="url(#ngr)"/><image href="/assets/brand/logo-mark-white-96.png" x="27.8" y="50.8" width="22.3" height="22.3"/><g fill="none" stroke-linecap="round"><path d="M-4 124C-5 108 2 98 12 86" stroke="#5DBF96" stroke-width="22"/><path d="M-4 124C-5 108 2 98 12 86" stroke="#9BE6C6" stroke-width="19"/><path d="M83 68H73M84 87H72M83 106H73M81 124H74" stroke="#5DBF96" stroke-width="18"/><path d="M83 68H73M84 87H72M83 106H73M81 124H74" stroke="#9BE6C6" stroke-width="15"/></g></g><g transform="translate(262 24) scale(-1 1) rotate(-7 39 73)"><path d="M-12 104C-14 84 4 66 30 66h46v66c0 22-10 34-20 44v60H0v-58c-8-16-11-40-12-74z" fill="#36B486"/><path d="M-4 178h66c4 0 6 2 6 6v90H-10v-90c0-4 2-6 6-6z" fill="#042117"/><rect width="78" height="146" rx="17" fill="#07100C"/><rect x="5" y="5" width="68" height="136" rx="12" fill="#F2FBF6"/><rect x="28" y="10" width="22" height="5" rx="2.5" fill="#07100C"/></g><g transform="translate(184 24) rotate(7 39 73)"><rect x="21" y="44" width="36" height="36" rx="10.1" fill="url(#ngr)"/><image href="/assets/brand/logo-mark-white-96.png" x="27.8" y="50.8" width="22.3" height="22.3"/></g><g transform="translate(262 24) scale(-1 1) rotate(-7 39 73)"><g fill="none" stroke-linecap="round"><path d="M-4 124C-5 108 2 98 12 86" stroke="#157A54" stroke-width="22"/><path d="M-4 124C-5 108 2 98 12 86" stroke="#36B486" stroke-width="19"/><path d="M83 68H73M84 87H72M83 106H73M81 124H74" stroke="#157A54" stroke-width="18"/><path d="M83 68H73M84 87H72M83 106H73M81 124H74" stroke="#36B486" stroke-width="15"/></g></g><path d="M124 40c14-16 38-16 52 0" fill="none" stroke="#0B7A52" stroke-width="2.5" stroke-dasharray="5 6" stroke-linecap="round"/><path d="M150 46c-9-6-14-11-14-17a7.5 7.5 0 0 1 14-3.5 7.5 7.5 0 0 1 14 3.500c0 6-5 11-14 17z" fill="#0B7A52" stroke="#fff" stroke-width="3"/></svg></article>
   </div>
 </div></section>
 
