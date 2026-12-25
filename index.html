@@ -58,7 +58,7 @@ nav a{text-decoration:none}
 .logo i{width:32px;height:32px;border-radius:50%;background:url(/assets/brand/logo-mark-white-96.png) center/21px auto no-repeat,var(--deep);flex:none}
 nav .logo{margin-right:36px}
 nav .lk{padding:10px 14px;border-radius:99px}nav .lk:hover{background:var(--tint)}
-nav .btn{min-height:42px;padding:4px 20px;margin-left:8px}
+nav .btn{min-height:42px;padding:4px 20px;margin-left:8px}nav .hp{display:none}
 #mb{display:none;width:42px;height:42px;border-radius:50%;background:var(--tint);margin-left:6px;flex:none}
 #mb i{display:block;width:16px;height:2px;border-radius:2px;background:var(--ink);margin:4px auto}
 .menu{display:none;position:absolute;left:0;right:0;top:calc(100% + 8px);background:#fff;border:1px solid var(--line);border-radius:24px;padding:8px;box-shadow:var(--sh)}
@@ -272,7 +272,7 @@ footer .wm{position:static;transform:none;text-align:center;font-size:min(15.2vw
 }
 @media(max-width:700px){.rail li{width:min(78vw,300px)}.nx{display:none}
 
-nav{width:auto;padding-left:11px}nav .logo{margin-right:auto}#mb{display:block}nav .lk{display:none}nav.open .menu{display:grid}nav .btn{padding:4px 16px}
+nav{width:auto;padding-left:11px}nav .logo{margin-right:auto}#mb{display:block}nav .lk,nav .pc{display:none}nav .hp{display:inline-flex}nav.open .menu{display:grid}nav .btn{padding:4px 16px}
 @media(max-width:480px){.ny{max-width:340px}}
 /* Di HP, aplikasi contohnya tampil dalam bingkai HP. */
 .mon{max-width:384px;margin:auto;padding:8px;border-radius:46px;transform:none;box-shadow:0 0 0 1px #33443c inset,0 26px 50px -30px #042117}.stand{display:none}.hero{padding-bottom:26px}
@@ -312,12 +312,11 @@ nav .logo{font-size:14px;gap:6px}nav .logo i{width:28px;height:28px}nav .btn{whi
 <header>
 <nav id="nav" aria-label="Utama">
   <a class="logo" href="/"><i></i>wealthplanner</a>
-  <a class="lk" href="#fitur">Fitur</a>
-  <a class="lk" href="#harga">Harga</a>
   <a class="lk" href="https://app.wealthplanner.id">Login</a>
-  <a class="btn" href="#harga">Pilih Paket</a>
+  <a class="btn pc" href="#harga">Pilih Paket</a>
+  <a class="btn hp" href="https://app.wealthplanner.id">Masuk</a>
   <button id="mb" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu"><i></i><i></i></button>
-  <div class="menu" id="menu"><a href="#fitur">Fitur</a><a href="#harga">Harga</a><a href="#faq">FAQ</a><a href="https://app.wealthplanner.id">Login</a></div>
+  <div class="menu" id="menu"><a href="#faq">FAQ</a></div>
 </nav>
 </header>
 
