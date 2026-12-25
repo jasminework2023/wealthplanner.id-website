@@ -185,6 +185,19 @@ input[type=range]{width:100%;height:32px;margin:0;accent-color:var(--mid);cursor
 .rail .fr{margin-top:auto;height:400px;overflow:hidden;border-radius:34px 34px 0 0;padding:7px 7px 0;background:#07100c;box-shadow:0 0 0 1px #33443c inset,0 20px 44px -18px #04211799}.rail img{background:#EEF3F0;display:block;width:100%;height:auto;border-radius:28px 28px 0 0}
 .more a{color:var(--mid);font-weight:500;text-underline-offset:3px}
 
+/* Dua layar, data milik pengguna, terang dan gelap */
+#nyaman{padding-top:0}
+.ny{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:18px;margin-top:30px}
+.ny article{border-radius:26px;padding:26px;overflow:hidden;background:#fff;box-shadow:0 0 0 1px var(--line),var(--sh)}
+.ny h3{margin:0;font-size:22px;letter-spacing:-.02em}.ny p{margin-top:8px;color:var(--mut);line-height:1.5;max-width:30em}
+.ny .n1{grid-row:span 2;display:flex;flex-direction:column;color:#fff;background:radial-gradient(80% 60% at 70% 110%,#19AE77 0,transparent 100%),var(--deep);box-shadow:none}.ny .n1 p{color:#C4E2D5}
+.dv{position:relative;margin-top:auto;height:350px}.dv img{position:absolute;display:block;height:auto}
+.dv .lp{left:0;top:34px;width:122%;border-radius:14px;box-shadow:0 0 0 6px #07100c,0 30px 60px -20px #000}
+.dv .hp{right:6px;top:112px;width:172px;border-radius:24px;box-shadow:0 0 0 6px #07100c,0 20px 50px -8px #000}
+.kd{display:flex;gap:8px;margin-top:22px}.kd b{display:grid;place-items:center;flex:1;max-width:52px;height:56px;border-radius:14px;background:var(--tint);color:#06573A;font-size:25px;font-weight:500}
+.ny .n3{display:grid;grid-template-columns:minmax(0,1fr) 210px;gap:20px;padding-block:0;background:linear-gradient(120deg,#fff,#D8F5E7)}.n3>div:first-child{padding-block:26px}
+.tg2{position:relative;height:208px;margin-top:26px}.tg2 img{position:absolute;inset:0 0 auto;width:100%;height:auto;border-radius:24px;box-shadow:0 0 0 5px #07100c}.tg2 img+img{clip-path:polygon(62% 0,100% 0,100% 100%,20% 100%);box-shadow:none}
+
 /* Fitur */
 #fitur{background:radial-gradient(46% 38% at 50% 38%,#B5F1D6 0,transparent 100%)}
 #fitur h2{font-size:clamp(28px,3.2vw,42px);line-height:1.2;max-width:17em}
@@ -254,7 +267,7 @@ footer p{flex-basis:100%;font-size:14px;margin-top:10px}
 footer .wm{position:static;transform:none;text-align:center;font-size:min(15.2vw,280px);height:.86em;margin:14px calc(-1*var(--gut)) 0;color:#ffffffb3}
 
 @media(max-width:940px){
-.voices,.pk,.lini{grid-template-columns:minmax(0,1fr)}
+.voices,.pk,.lini,.ny{grid-template-columns:minmax(0,1fr)}.ny .n1{grid-row:auto}
 .scr{grid-template-columns:160px minmax(0,1fr)}
 .scr .k3,.scr .k5,.scr .k6,.scr .k7,.scr .k8,.scr .k4{grid-column:span 12}.scr .k4.s6,.scr .k3{grid-column:span 6}
 }
@@ -274,6 +287,7 @@ footer .wm{position:static;transform:none;text-align:center;font-size:min(15.2vw
 @media(max-width:700px){.rail li{width:min(78vw,300px)}.nx{display:none}
 
 nav{width:auto;padding-left:11px}nav .logo{margin-right:auto}#mb{display:block}nav .lk{display:none}nav.open .menu{display:grid}nav .btn{padding:4px 16px}
+@media(max-width:480px){.ny article{padding:22px}.ny .n3{grid-template-columns:minmax(0,1fr);gap:0;padding-block:0}.n3>div:first-child{padding-block:22px 0}.tg2{width:230px;margin:22px auto 0}.dv{height:300px}.dv .lp{width:max(150%,480px)}.dv .hp{width:140px;top:104px}.kd{gap:6px}.kd b{height:50px;font-size:22px}}
 /* Di HP, aplikasi contohnya tampil dalam bingkai HP. */
 .mon{max-width:384px;margin:auto;padding:8px;border-radius:46px;transform:none;box-shadow:0 0 0 1px #33443c inset,0 26px 50px -30px #042117}.stand{display:none}.hero{padding-bottom:26px}
 .scr{display:block;height:656px;border-radius:38px}
@@ -372,6 +386,18 @@ nav .logo{font-size:14px;gap:6px}nav .logo i{width:28px;height:28px}nav .btn{whi
 <section id="fitur"><div class="w">
   <div class="top"><h2>Fitur Utama</h2><div class="nx"><button type="button" id="pv" aria-label="Geser ke kiri" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" id="nt" aria-label="Geser ke kanan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div></div>
   <ul class="rail" id="rail" tabindex="0" aria-label="Layar aplikasi, bisa digeser"><li><h3>Beranda</h3><p>Kekayaan bersih, saldo, dan anggaran dalam satu layar.</p><div class="fr"><img src="/assets/fitur/beranda.webp" width="560" height="1149" loading="lazy" decoding="async" alt="Layar Beranda berisi kekayaan bersih dan grafik pergerakannya"></div></li><li><h3>Catat dengan AI</h3><p>Tulis seperti cerita atau foto struknya.</p><div class="fr"><img src="/assets/fitur/catat.webp" width="560" height="1149" loading="lazy" decoding="async" alt="Layar catat transaksi dengan AI dan foto struk"></div></li><li><h3>Transaksi</h3><p>Semua pemasukan dan pengeluaran, mudah dicari.</p><div class="fr"><img src="/assets/fitur/transaksi.webp" width="560" height="1149" loading="lazy" decoding="async" alt="Layar daftar transaksi"></div></li><li><h3>Wallet</h3><p>Saldo tunai, bank, dan e-wallet di satu tempat.</p><div class="fr"><img src="/assets/fitur/wallet.webp" width="560" height="1149" loading="lazy" decoding="async" alt="Layar Wallet berisi saldo tiap dompet"></div></li><li><h3>Anggaran</h3><p>Bandingkan rencana dan realisasi tiap bulan.</p><div class="fr"><img src="/assets/fitur/anggaran.webp" width="560" height="1149" loading="lazy" decoding="async" alt="Layar anggaran bulanan"></div></li><li><h3>Target</h3><p>Pantau progres tiap impianmu.</p><div class="fr"><img src="/assets/fitur/target.webp" width="560" height="1149" loading="lazy" decoding="async" alt="Layar Target berisi progres dana kuliah anak"></div></li><li><h3>Kekayaan bersih</h3><p>Ikuti pergerakan aset dan utangmu.</p><div class="fr"><img src="/assets/fitur/laporan.webp" width="560" height="1149" loading="lazy" decoding="async" alt="Layar laporan kekayaan bersih"></div></li><li><h3>Kalender dan pengingat</h3><p>Tandai tagihan dan jadwal menabung.</p><div class="fr"><img src="/assets/fitur/kalender.webp" width="560" height="1149" loading="lazy" decoding="async" alt="Layar kalender dan pengingat pembayaran"></div></li><li><h3>Asisten AI</h3><p>Tanya soal kondisi keuanganmu sendiri.</p><div class="fr"><img src="/assets/fitur/ai.webp" width="560" height="1149" loading="lazy" decoding="async" alt="Layar percakapan dengan Asisten AI"></div></li></ul>
+</div></section>
+
+<section id="nyaman" aria-labelledby="nt2"><div class="w">
+  <h2 id="nt2">Buka di mana saja, <span>datanya tetap punyamu</span></h2>
+  <div class="ny">
+    <article class="n1"><h3>Satu akun, dua layar</h3><p>Catat dari HP di jalan, cek laporannya di laptop. Cukup buka browser, tanpa unduh aplikasi.</p>
+      <div class="dv"><img class="lp" src="/assets/fitur/laptop.webp" width="1200" height="750" loading="lazy" decoding="async" alt="Beranda aplikasi di laptop"><img class="hp" src="/assets/fitur/beranda-terang.webp" width="560" height="847" loading="lazy" decoding="async" alt="Beranda aplikasi di HP dengan angka yang sama"></div></article>
+    <article class="n2"><h3>Bukumu, kamu yang pegang</h3><p>Kami tidak minta akses rekening. Transaksimu tercatat di Google Sheet di Drive-mu sendiri, dan masuknya pakai kode dari emailmu.</p>
+      <div class="kd" aria-hidden="true"><b>4</b><b>0</b><b>7</b><b>2</b><b>9</b><b>1</b></div></article>
+    <article class="n3"><div><h3>Terang atau gelap</h3><p>Layarnya bisa diganti ke mode gelap sekali ketuk, biar enak dilihat malam hari.</p></div>
+      <div class="tg2"><img src="/assets/fitur/beranda-terang.webp" width="560" height="847" loading="lazy" decoding="async" alt="Aplikasi dalam mode terang"><img src="/assets/fitur/beranda-gelap.webp" width="560" height="847" loading="lazy" decoding="async" alt="Aplikasi dalam mode gelap"></div></article>
+  </div>
 </div></section>
 
 <section id="harga"><div class="w">
