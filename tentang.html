@@ -62,21 +62,27 @@ nav .btn{min-height:42px;padding:4px 20px;margin-left:8px}
 .menu a{padding:12px 16px;border-radius:16px;font-size:18px}.menu a:hover{background:var(--tint)}
 
 .wm{position:absolute;left:50%;top:-.4em;transform:translateX(-50%);font-weight:700;font-size:min(15.2vw,250px);line-height:1;letter-spacing:-.05em;color:#ffffffa6;pointer-events:none;user-select:none}
-.ico{display:grid;place-items:center;width:46px;height:46px;border-radius:50%;flex:none;background:#fff;color:var(--mid);box-shadow:0 0 0 1px var(--line),0 6px 16px -8px #06281940}.ico svg{width:20px;height:20px}
-/* Pembuka */
-.buka{padding-top:clamp(120px,12vw,168px);padding-bottom:clamp(84px,9vw,128px);text-align:center;overflow:hidden;background:linear-gradient(transparent 70%,var(--page)),radial-gradient(56% 60% at 50% 78%,#7FE9BF 0,#C4F4DF 44%,transparent 100%),linear-gradient(#F1FBF6,var(--page))}
-.buka h1{font-size:clamp(38px,5vw,64px)}.buka .lead{margin:18px auto 0;font-size:18px;max-width:40em;color:#41544A}
-.buka .wm{top:auto;bottom:-.12em}.buka .w{z-index:1}.w{position:relative}
-/* Tiga lini */
-.bagi{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:18px;margin-top:32px}
-.bagi article{border-radius:26px;padding:clamp(22px,2.6vw,32px);background:linear-gradient(180deg,#fff,#E3F6EC);border:1px solid #fff;box-shadow:var(--sh)}
-.bagi .ico{margin-bottom:18px}.bagi h3{font-size:clamp(21px,2vw,26px);letter-spacing:-.025em;line-height:1.2}.bagi p{margin-top:10px;color:var(--mut)}
-.bagi h4{margin:0;font-size:16px;font-weight:500}.bagi .btn{margin-top:22px}
-.bagi .app{grid-row:span 2;display:flex;flex-direction:column;align-items:flex-start;overflow:hidden;padding-bottom:0;background:var(--gr);color:#fff;border-color:transparent;box-shadow:0 24px 50px -26px #0b7a52}
-.app p{color:#E4FFF3}.app .ico{box-shadow:none}.app .btn{background:#fff;color:var(--deep)}.app .btn:hover{background:#D8F7E8}.app .ar{background:var(--deep);color:#fff}.app :focus-visible{outline-color:#fff}
-.fr{align-self:center;width:min(100%,290px);flex:1 0 330px;max-height:580px;margin-top:34px;overflow:hidden;border-radius:34px 34px 0 0;padding:7px 7px 0;background:#07100c;box-shadow:0 0 0 1px #33443c inset,0 20px 44px -18px #04211799}.fr img{display:block;width:100%;height:auto;border-radius:28px 28px 0 0;background:#EEF3F0}
-.dua{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:20px;padding-top:18px;border-top:1px solid #CFE3D8}.dua p{margin-top:4px}
-.bagi small{display:block;margin-top:16px;font-size:14px;color:var(--mut)}
+/* Pembuka: tiga keping puzzle yang bertemu di tengah, dengan garis putus-putus di sambungannya. */
+.w{position:relative}
+.buka{padding-top:clamp(112px,10vw,144px);padding-bottom:clamp(56px,6.4vw,88px);overflow:hidden;background:linear-gradient(transparent 70%,var(--page)),radial-gradient(60% 46% at 50% 52%,#7FE9BF 0,#C4F4DF 44%,transparent 100%),linear-gradient(#F1FBF6,var(--page))}
+.buka h1{font-size:clamp(34px,4.6vw,60px);text-align:center;max-width:14em;margin:auto}
+.papan{position:relative;margin-top:clamp(56px,9vw,120px)}.papan .wm{top:-.68em}
+.puzzle{--k1:#0B6E4A;--k2:#042117;--k3:#C9F3E0;position:relative;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;overflow:hidden;border-radius:34px;box-shadow:0 40px 70px -40px #042117}
+.puzzle article{position:relative;padding:34px 34px 34px 84px;display:flex;align-items:center;gap:20px;color:#fff}
+.puzzle article>div:first-child{flex:1}
+.puzzle .p1{grid-row:span 2;flex-direction:column;align-items:flex-start;gap:0;padding:38px 84px 0 40px;background:var(--k1)}.p2{background:var(--k2)}.puzzle .p3{background:var(--k3);color:var(--ink)}
+.cap{display:inline-flex;align-items:center;gap:8px;padding:5px 14px 5px 10px;border-radius:99px;background:#fff;color:#06573A;font-size:14px;font-weight:500;white-space:nowrap}.cap svg{width:17px;height:17px}
+.puzzle .pf{margin-top:18px;font-size:15px;color:#8FF0C8}.p1 .pf{color:#BDF7DE}.puzzle .p3 .pf{color:#06573A}
+.puzzle h2{margin-top:2px;font-size:clamp(23px,2.2vw,29px);line-height:1.15}.p1 h2{font-size:clamp(28px,3vw,38px)}
+.puzzle p{margin-top:9px;line-height:1.45;color:#D3E8DD}.p1 p{color:#E4FFF3}.puzzle .p3 p{color:#33483E}
+.p1 .btn{margin-bottom:30px}.puzzle .btn{white-space:nowrap;margin-top:18px;background:#fff;color:var(--deep)}.puzzle .btn:hover{background:#D8F7E8}.puzzle .ar{background:var(--deep);color:#fff}
+.puzzle .p3 .btn{background:var(--deep);color:#fff}.puzzle .p3 .btn:hover{background:var(--mid)}.puzzle .p3 .ar{background:#fff;color:var(--deep)}
+.puzzle small{display:block;margin-top:12px;font-size:14px;line-height:1.35;color:#A9C6B8}.p1 :focus-visible,.p2 :focus-visible{outline-color:#fff}
+.vis{flex:none;width:128px}
+.fr{align-self:center;width:min(100%,290px);flex:1 0 300px;max-height:580px;margin-top:auto;overflow:hidden;border-radius:34px 34px 0 0;padding:7px 7px 0;background:#07100c;box-shadow:0 0 0 1px #33443c inset,0 20px 44px -18px #04211799}.fr img{display:block;width:100%;height:auto;border-radius:28px 28px 0 0;background:#EEF3F0}
+.tg,.sm{position:absolute;width:1px;height:1px;overflow:visible;pointer-events:none}.tg{left:50%;top:50%}.sm{display:none;left:50%;top:100%;z-index:1}
+.tg path,.sm path{stroke:#fff;stroke-width:2.5;stroke-dasharray:9 8}.tg .a,.p1 .sm{fill:var(--k1)}.tg .b,.p2 .sm{fill:var(--k2)}.tg .c{fill:var(--k3)}.tg .b,.tg .c,.p2 .sm path{stroke:#19AE77}
+.orb{position:absolute;left:50%;top:50%;width:92px;height:92px;margin:-46px;border-radius:50%;background:url(/assets/brand/logo-mark-white-96.png) center/50px auto no-repeat,radial-gradient(circle at 50% 85%,#4BE3AA,#0D8B5D 72%);box-shadow:0 0 0 9px #ffffff4d,0 18px 40px #04211799}
 /* Rekam jejak */
 .angka{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:28px 0 0;padding:clamp(20px,2.6vw,32px) 0;border-block:1px solid var(--line)}
 .angka div{display:flex;flex-direction:column-reverse;justify-content:flex-end;padding-inline:clamp(12px,2.6vw,32px);border-left:1px solid var(--line)}.angka div:first-child{padding-left:0;border:0}
@@ -107,13 +113,16 @@ footer .wm{position:static;transform:none;text-align:center;font-size:min(15.2vw
 
 #kemitraan{background:var(--page)}#kemitraan .lead{max-width:36em}
 
-@media(max-width:940px){.acara{grid-template-columns:minmax(0,1fr);max-width:480px;margin-inline:auto}.bagi{grid-template-columns:minmax(0,1fr)}.bagi .app{grid-row:auto}}
+@media(max-width:1120px){.vis{width:96px}.puzzle article{gap:14px}}
+@media(max-width:940px){.acara{grid-template-columns:minmax(0,1fr);max-width:480px;margin-inline:auto}}
+@media(max-width:1000px){.puzzle{display:block;max-width:560px;margin:auto}.puzzle article,.puzzle .p1{padding:80px 26px 34px}.puzzle .p1{padding-top:30px;padding-bottom:0}.sm{display:block}.tg,.puzzle .orb{display:none}}
 @media(max-width:780px){nav .logo{margin-right:10px}nav .lk{padding-inline:11px;white-space:nowrap}}
 @media(max-width:700px){
 nav{width:auto;padding-left:11px}nav .logo{margin-right:auto}#mb{display:block}nav .lk{display:none}nav.open .menu{display:grid}nav .btn{padding:4px 16px}
 .last .btn{width:100%;max-width:340px;justify-content:space-between}
 }
-@media(max-width:480px){.dua{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:480px){.puzzle article{align-items:flex-end;gap:10px}.vis{position:absolute;right:18px;top:26px;width:84px}.p3 .vis{top:22px}}
+@media(max-width:360px){.vis{display:none}}
 @media(max-width:380px){nav .logo{font-size:14px;gap:6px}nav .logo i{width:28px;height:28px}nav .btn{white-space:nowrap;font-size:15px;margin-left:4px;padding:4px 12px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important;animation:none!important}}
 </style>
@@ -122,7 +131,6 @@ nav{width:auto;padding-left:11px}nav .logo{margin-right:auto}#mb{display:block}n
 </script>
 </head>
 <body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-beranda" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/></symbol><symbol id="i-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5 5 6v6c0 4.5 3 7.5 7 8.5 4-1 7-4 7-8.5V6z"/></symbol><symbol id="i-orang" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.8a3.5 3.5 0 0 1 0 6.4M18 14.2a6.5 6.5 0 0 1 3.5 5.8"/></symbol></svg>
 <a class="skip" href="#isi">Langsung ke isi</a>
 <header>
 <nav id="nav" aria-label="Utama">
@@ -138,22 +146,35 @@ nav{width:auto;padding-left:11px}nav .logo{margin-right:auto}#mb{display:block}n
 </header>
 
 <main id="isi">
-<section class="buka"><div class="wm" aria-hidden="true">wealthplanner</div><div class="w">
-  <h1>Tentang <span>wealthplanner</span></h1>
-  <p class="lead">Wealthplanner dimulai dari aplikasi budgeting dan financial planning, lalu berkembang jadi tempat belajar dan berkonsultasi soal keuangan, untuk pribadi maupun perusahaan.</p>
-</div></section>
-
-<section id="lini" style="padding-top:28px"><div class="w">
-  <h2>Lebih dari <span>sekadar aplikasi</span></h2>
-  <div class="bagi">
-    <article class="app"><span class="ico"><svg aria-hidden="true"><use href="#i-beranda"/></svg></span><h3>Aplikasi Personal Wealth Planner</h3><p>Catat keuangan, atur budget, pantau kekayaan bersih, dan capai tujuan finansial dalam satu aplikasi.</p><a class="btn" href="/#harga">Lihat paket<i class="ar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></i></a>
-      <div class="fr"><img src="/assets/fitur/beranda.webp" width="560" height="1149" decoding="async" alt="Layar Beranda aplikasi berisi kekayaan bersih dan grafik pergerakannya"></div></article>
-    <article><span class="ico"><svg aria-hidden="true"><use href="#i-shield"/></svg></span><h3>Konsultasi Financial Planning &amp; Asuransi</h3>
-      <div class="dua"><div><h4>Untuk pribadi</h4><p>Rancang proteksi, dana pendidikan, dan warisan.</p></div><div><h4>Untuk perusahaan</h4><p>Asuransi kesehatan dan jiwa karyawan, sesuai kebutuhan dan anggaran perusahaan.</p></div></div>
-      <a class="btn" href="https://wa.me/6285890065850?text=Halo%20wealthplanner%2C%20aku%20mau%20tanya%20soal%20konsultasi%20keuangan%20dan%20asuransi.">Hubungi kami<i class="ar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></i></a>
-      <small>Layanan konsultasi asuransi dapat menghasilkan komisi bagi kami.</small></article>
-    <article><span class="ico"><svg aria-hidden="true"><use href="#i-orang"/></svg></span><h3>Workshop Literasi Keuangan &amp; Kemitraan</h3><p>Edukasi finansial, kolaborasi komunitas, dan program affiliate.</p><a class="btn" href="#kemitraan">Gabung kemitraan<i class="ar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></i></a></article>
-  </div>
+<section class="buka"><div class="w">
+  <h1>Lebih dari sekedar <span>platform keuangan.</span></h1>
+  <div class="papan"><div class="wm" aria-hidden="true">wealthplanner</div>
+  <div class="puzzle">
+    <article class="p1">
+      <span class="cap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9a8 8 0 0 1 14.3-3L20 8M20 4v4h-4M20 15a8 8 0 0 1-14.3 3L4 16M4 20v-4h4"/></svg>Subscribe Lifetime</span>
+      <p class="pf">Platform Aplikasi Budgeting</p><h2>Financial Planning App</h2>
+      <p>Catat keuangan, atur budget, pantau kekayaan bersih, dan capai tujuan finansial dalam satu aplikasi.</p>
+      <a class="btn" href="/#harga">Lihat paket<i class="ar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></i></a>
+      <div class="fr"><img src="/assets/fitur/beranda.webp" width="560" height="1149" decoding="async" alt="Layar Beranda aplikasi berisi kekayaan bersih dan grafik pergerakannya"></div><svg class="sm" aria-hidden="true"><path d="M-1200 0H-20C-8 0 -12 10 -18 16A26 26 0 1 0 18 16C12 10 8 0 20 0H1200"/></svg>
+    </article>
+    <article class="p2">
+      <div><span class="cap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16v8H4zM3 8h18v4H3zM12 8v12M12 8S7.5 8 7.5 5.5 12 4 12 8zM12 8s4.5 0 4.5-2.5S12 4 12 8z"/></svg>Konsultasi gratis</span>
+      <p class="pf">Platform Konsultasi Asuransi</p><h2>Konsultasi &amp; Produk Asuransi</h2>
+      <p>Rancang proteksi, dana pendidikan, dan warisan untuk keluarga, atau asuransi kesehatan dan jiwa untuk karyawan.</p>
+      <a class="btn" href="https://wa.me/6285890065850?text=Halo%20wealthplanner%2C%20aku%20mau%20tanya%20soal%20konsultasi%20keuangan%20dan%20asuransi.">Mulai konsultasi<i class="ar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></i></a>
+      <small>Layanan konsultasi asuransi dapat menghasilkan komisi bagi kami.</small></div>
+      <svg class="vis" viewBox="0 0 150 170" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M75 12 132 32v48c0 38-24 62-57 78C42 142 18 118 18 80V32z" fill="#35DC9A" fill-opacity=".16" stroke="#35DC9A" stroke-width="2.5"/><circle cx="75" cy="66" r="13" stroke="#fff" stroke-width="4"/><path d="M50 114c0-16 11-26 25-26s25 10 25 26" stroke="#fff" stroke-width="4"/></svg><svg class="sm" aria-hidden="true"><path d="M-1200 0H-20C-8 0 -12 10 -18 16A26 26 0 1 0 18 16C12 10 8 0 20 0H1200"/></svg>
+    </article>
+    <article class="p3">
+      <div><span class="cap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="13" height="14" rx="3"/><path d="m16 10 5-3v10l-5-3"/></svg>Online dan tatap muka</span>
+      <p class="pf">Platform Belajar Keuangan</p><h2>Seminar &amp; Workshop</h2>
+      <p>Belajar mengatur uang bareng, langsung praktik menghitung. Untuk umum, komunitas, dan perusahaan.</p>
+      <a class="btn" href="#jejak">Lihat acaranya<i class="ar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></i></a></div>
+      <svg class="vis" viewBox="0 0 150 170" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="10" y="14" width="130" height="86" rx="14" fill="#fff" stroke="#0B7A52" stroke-width="2.5"/><path d="M32 78V64M54 78V54M76 78V60M98 78V44" stroke="#19AE77" stroke-width="11"/><path d="m30 46 24-10 22 8 40-18M104 25l12 1-2 12" stroke="#042117" stroke-width="3.5"/><g fill="#0B7A52"><circle cx="31" cy="126" r="10"/><circle cx="75" cy="126" r="10"/><circle cx="119" cy="126" r="10"/><path d="M13 162c0-14 8-21 18-21s18 7 18 21zM57 162c0-14 8-21 18-21s18 7 18 21zM101 162c0-14 8-21 18-21s18 7 18 21z"/></g></svg>
+    </article>
+    <svg class="tg" aria-hidden="true"><path class="a" transform="rotate(-90)" d="M0 0H140c12 0 8 10 2 16a26 26 0 1 0 36 0c-6 -6 -10 -16 2 -16H1200"/><path class="c" transform="rotate(90)" d="M0 0H140c12 0 8 10 2 16a26 26 0 1 0 36 0c-6 -6 -10 -16 2 -16H1200"/><path class="b" d="M0 0H270c12 0 8 10 2 16a26 26 0 1 0 36 0c-6 -6 -10 -16 2 -16H1200"/></svg>
+    <div class="orb" aria-hidden="true"></div>
+  </div></div>
 </div></section>
 
 <section id="jejak" style="padding-top:0"><div class="w">
